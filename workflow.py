@@ -3,7 +3,7 @@ import json  # 用来把 task / plan 这类字典序列化成 JSON 文本交给�
 import re  # 用来从用户原问题里正则匹配显式写出的 processing 计算工单
 from datetime import date  # 取当天日期，供报告做相对时态表述
 from typing import cast  # 只做静态类型断言，运行时不会做任何转换
-from schema import Coordination, Critique, Plan, PlanDraft, PlanReview, ReportReview, State, Step, StepType  # 导入结构化输出模型与图状态、步骤枚举
+from schema import Coordination, Critique, Plan, PlanDraft, PlanItem, PlanReview, ReportReview, State, Step, StepType  # 导入结构化输出模型与图状态、步骤枚举
 from langchain.agents import create_agent  # 创建 ReAct 子 agent 的工厂函数（模型↔工具自动循环）
 from langchain.agents.middleware.types import InputAgentState  # 子 agent 初始输入状态的类型定义
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage  # 三类消息：模型回复、人/任务输入、工具返回
@@ -155,7 +155,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
         human = f"研究主题：{state['research_topic']}\n用户原问题：{state['question']}"  # 拼出给模型的用户消息：主题 + 原问题
         if feedback:  # 存在审核意见 → 说明这是重规划
             human += f"\n\n上一版规划审核意见：{feedback}\n请按意见重新规划。"  # 把意见追加进用户消息，要求按意见修改
-        draft = await planner_model.ainvoke([  # 调模型产出计划草稿（结构化 PlanDraft）
+        messages = [  # 规划请求固定下来，重试时复用同一份提示
             ("system", "PLANNER：列 2–6 个具体任务。research 负责搜索并查读原文，processing 负责调用 Python。"  # 角色与任务类型约定
                        "processing 只用于可用 Python 完成的计算或数据处理；不要用 processing 写报告、整理结论或汇总摘要，报告由 reporter 完成。"
                        "按用户原问题保留交付、计算和工具要求。搜索和查读同一主题不拆步。原问题明确要求计算或调用 Python 时，"  # 不把搜索和读页拆成两步
@@ -163,7 +163,15 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
                        "多跳任务：后一步要用前一步得到的版本号、日期、名称等再去查询或计算时，用 depends_on 填前序步骤的 0 起下标，"
                        "并在后一步的 description 里写明如何使用前序结论。depends_on 只能引用更早的步骤。"),
             ("human", human),  # 同时给模型主题和原问题
-        ])
+        ]
+        draft = await planner_model.ainvoke(messages)  # 调模型产出计划草稿（结构化 PlanDraft）
+        if draft is None or not draft.steps:  # 结构化输出为空时重试一次
+            trace("planner → 结构化计划为空，重试一次")
+            draft = await planner_model.ainvoke(messages)
+        if draft is None or not draft.steps:  # 重试仍为空则用单步兜底计划，避免整图崩溃
+            trace("planner → 重试仍为空，使用兜底计划")
+            draft = PlanDraft(title=state["research_topic"], steps=[PlanItem(
+                title="检索并核实研究问题", description=state["question"], step_type=StepType.RESEARCH)])
         steps = [Step(**step.model_dump()) for step in draft.steps]  # 把草稿步骤转成正式 Step 对象
         for position, step in enumerate(steps):
             step.depends_on = list(dict.fromkeys(
@@ -193,7 +201,9 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
                        "processing 必须是可执行计算；写报告、整理结论、汇总不属于 processing，出现即判不通过。"
                        "任务具体可执行、2–7 步，且不把同一主题的搜索和读页拆成两步；"  # 标准 3：粒度与步数
                        "depends_on 只能引用更早步骤，多跳依赖要在后续 description 中说明如何使用前序结论；"
-                       "用户明确要求计算或调用 Python 时必须有 processing。"
+                       "用户明确要求计算或调用 Python 时必须有 processing；仅查资料的题可以只有 research，不得因缺少 processing 判不通过。"
+                       "不要要求增加汇总、写报告或整理结论的步骤，这些由 reporter 负责；也不得同时要求删除和新增同一类步骤。"
+                       "不得扩大用户原问题的范围；计划已覆盖全部子问题且步骤可执行时应判通过，不要提出风格偏好类修改。"
                        "只指出问题，不要重写计划；通过时 feedback 留空。"),  # 只给意见、不改计划
             ("human", json.dumps({"topic": state["research_topic"], "question": state["question"],  # 把主题、原问题
                                   "plan": plan.model_dump()}, ensure_ascii=False)),  # 与计划一起序列化给审核模型
@@ -281,7 +291,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
            "只写回答问题所必需的内容；额外的版本状态、取代信息等确需提及，最多一句并注明来源，否则省略。"
            "涉及版本/时效状态时，按相对今天的时态表述（如『已于 2026-10-01 EOL』『仍在支持期』）。"
            "缺项一节仅在确有缺项时才写，无缺项就不写，也不要写『缺项：无』。"
-           "引用号只能使用输入中给出的证据 ID，严禁自造新编号；计算数值直接写，标注为『步骤 value』，不要加引用号。"
+           "引用号只能使用输入中给出的证据 ID，严禁自造新编号；计算数值直接写，不要加引用号，也不要写『步骤 value』等内部标注。"
            "不要输出『已读原文』章节，来源附录由程序统一生成。"
 ),  # 引用格式要求
             ("human", human),  # 把任务包转 JSON 交给模型
@@ -303,7 +313,8 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
                        f"模板：\n{REPORT_TEMPLATE}\n"  # 注入同一份模板作为风格判定依据
                        "content_ok：报告是否围绕研究主题回答用户问题，覆盖计划中每一步的结论，计算数值与步骤 value 一致。\n"  # 内容判定标准
                        "content_issue：content_ok=false 时判断问题层级：report 表示证据足够、问题在报告本身（漏写、表述、引用位置、未标注来源冲突），只需改写报告；research 表示缺少关键资料、步骤结论错误或计划未覆盖子问题，需要重新规划。content_ok=true 时填 report。\n"
-                       "style_ok：报告是否符合模板。\n"  # 风格判定标准
+                       "style_ok：报告是否符合模板。证据 ID 形如 1-2，正文引用写作 [1-2]，连字符属于 ID 本身。"
+                       "末尾『已读原文』附录由程序生成，不属于模型撰写内容，不参与模板判定。\n"
                        "只指出问题，不要重写报告；对应项通过时 feedback 留空。"),  # 只给意见、不改报告
             ("human", json.dumps({"topic": state["research_topic"], "question": state["question"],  # 审核输入：主题、原问题
                                   "report": state.get("final_report", ""),  # 待审报告正文
