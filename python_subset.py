@@ -1,10 +1,11 @@
 """执行 Coder 生成的一个小段 Python：只有数据表达式、有限推导和白名单函数。"""  # 模块说明：自研沙箱解释器
 import ast  # 用标准库把源码解析成语法树，而不是直接 exec
-from operator import add, sub, mul, truediv  # 四则运算对应的实现函数
+from operator import add, floordiv, mod, mul, sub, truediv  # 四则运算与整除/取模的实现函数
 
 #是一个 自己实现的 Python 沙箱解释器 ，专门用来安全运行 LLM 生成的代码片段
 MAX_CODE = 12_000  # 源码最大长度，防止超长代码
-OPERATIONS = {ast.Add: add, ast.Sub: sub, ast.Mult: mul, ast.Div: truediv}  # 允许的二元运算符白名单
+OPERATIONS = {ast.Add: add, ast.Sub: sub, ast.Mult: mul, ast.Div: truediv,
+              ast.FloorDiv: floordiv, ast.Mod: mod}  # 允许的二元运算符白名单
 
 
 def run_python(code, values, functions):  # 解析并求值一段受限代码，返回最终作用域
@@ -32,6 +33,11 @@ def run_python(code, values, functions):  # 解析并求值一段受限代码，
             return expression(node.value, scope)[expression(node.slice, scope)]  # 先求容器再求下标
         if isinstance(node, ast.IfExp):  # 三元表达式 a if test else b
             return expression(node.body if expression(node.test, scope) else node.orelse, scope)  # 先判断条件再选分支求值
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):  # 一元正负号，如 -5
+            value = expression(node.operand, scope)  # 求操作数的值
+            if type(value) not in (int, float) or abs(value) > 1e12:  # 只接受有界数值
+                raise ValueError("一元运算只接受有界数值")  # 拒绝字符串或超大数
+            return -value if isinstance(node.op, ast.USub) else value  # 按运算符返回正负
         if isinstance(node, ast.BinOp) and type(node.op) in OPERATIONS:  # 四则运算且运算符在白名单
             a, b = expression(node.left, scope), expression(node.right, scope)  # 先求左右操作数
             if type(a) not in (int, float) or type(b) not in (int, float) or max(abs(a), abs(b)) > 1e12:  # 只允许有界数值
