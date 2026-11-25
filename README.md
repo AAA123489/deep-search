@@ -64,7 +64,7 @@ flowchart TD
 
 模型生成的代码属于**不可信输入**，`exec` 在主进程里等价于任意代码执行。本项目的 `python_subset.py` 用 `ast.parse` 遍历语法树，只解释白名单节点：
 
-- 允许：常量、列表/字典字面量、下标、三元表达式、四则运算、单层列表推导、白名单函数（`round/sum/len/min/max/median/abs`）。
+- 允许：常量、列表/字典字面量、下标、三元表达式、四则运算（含整除与取模）、一元正负号、单层列表推导、白名单函数（`round/sum/len/min/max/median/abs`）。
 - 限制：源码 ≤ 12k 字符、求值节点 ≤ 2000、数值绝对值 ≤ 1e12、推导列表 ≤ 30 项、顶层只允许局部赋值。
 - 不调用 `exec`/`eval`，因此即使提示注入成功，也拿不到文件系统、网络或进程权限。
 
@@ -109,6 +109,7 @@ flowchart TD
 ├── python_subset.py    # AST 沙箱解释器
 ├── llm.py              # OpenAI 兼容模型工厂
 ├── examples/           # 示例问题集、批量运行器与运行结果
+├── tests/              # AST 沙箱回归测试
 ├── COURSE.md           # 原课程讲义（归档，非项目文档）
 └── requirements.txt
 ```
@@ -136,6 +137,12 @@ python preview.py "Node.js 18 和 Node.js 22 的 LTS 起始时间相差多少天
 
 ```bash
 python examples/run_examples.py --limit 3
+```
+
+运行沙箱回归测试（不需要 API Key）：
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## 示例运行

@@ -13,6 +13,9 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
+# 批量运行的控制台日志（逐题 trace 在 examples/runs/ 下）
+examples/run*.log
+
 # 编辑器 / 系统
 .idea/
 .vscode/
