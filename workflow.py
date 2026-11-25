@@ -203,6 +203,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
             return {"plan_review_count": count, "plan_feedback": ""}  # 清空意见，条件边会放行进入 research_team
         feedback = review.feedback.strip() or "计划未覆盖用户全部要求，请重新规划。"  # 取意见；模型没写意见时给默认文案
         trace(f"plan_review → 未通过（第 {count} 次）")  # 打印未通过里程碑
+        trace(f"plan_review 意见 {feedback[:500]}")  # 记录审核意见，便于复盘
         return {"plan_review_count": count, "plan_feedback": feedback}  # 写入意见，条件边会退回 planner
 
     def research_team(state):  #`research_team` 是第三站：根据任务清单，分配任务给不同的角色。
@@ -311,6 +312,9 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
         if not review.content_ok:
             content_feedback = review.content_feedback.strip() or "报告内容未通过审核，请修正。"
             style_feedback = review.style_feedback.strip() if not review.style_ok else ""
+            trace(f"report_review 内容意见 {content_feedback[:500]}")
+            if style_feedback:
+                trace(f"report_review 风格意见 {style_feedback[:500]}")
             if review.content_issue == "report":
                 trace(f"report_review → 内容需改写（第 {count} 次）")
                 return {
@@ -336,6 +340,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
         if not review.style_ok:
             feedback = review.style_feedback.strip() or "报告未遵守 Markdown 模板，请重写。"
             trace(f"report_review → 风格不符（第 {count} 次）")
+            trace(f"report_review 风格意见 {feedback[:500]}")
             return {
                 "report_review_count": count,
                 "report_content_ok": True,
@@ -386,9 +391,12 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
             return {"critic_round": count, "critic_passed": True, "critic_feedback": "", "critique_queries": []}
         if queries:
             trace(f"critic → 需补查 {len(queries)} 项（第 {count} 次）")
+            trace(f"critic 补查 {('；'.join(queries))[:500]}")
+            trace(f"critic 意见 {feedback[:500]}")
             return {"critic_round": count, "critic_passed": False, "critic_feedback": feedback,
                     "critique_queries": queries, "report_review_count": 0}
         trace(f"critic → 需重写（第 {count} 次）")
+        trace(f"critic 意见 {(feedback or '报告存在缺项、矛盾或引用问题，请修正。')[:500]}")
         return {"critic_round": count, "critic_passed": False,
                 "critic_feedback": feedback or "报告存在缺项、矛盾或引用问题，请修正。",
                 "critique_queries": [], "report_review_count": 0}
