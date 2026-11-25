@@ -1,4 +1,5 @@
 """真实模型和搜索组成的多节点研究工作流。"""  # 模块说明：协调 → 规划 → 调度 → 研究/计算 → 写报告 → 审核 的 LangGraph 流程
+import asyncio  # 给子代理的 ReAct 循环加墙钟超时
 import json  # 用来把 task / plan 这类字典序列化成 JSON 文本交给模型
 import re  # 用来从用户原问题里正则匹配显式写出的 processing 计算工单
 from datetime import date  # 取当天日期，供报告做相对时态表述
@@ -12,6 +13,7 @@ from langgraph.graph import END, START, StateGraph  # 图构建三件套：结�
 from tools import python_tool, web_tools  # 自研工具：Python 计算工具、联网搜索+读页工具集
 
 MAX_AGENT_STEPS = 34  # 单个 ReAct 子 agent 允许的最大循环步数（防无限调工具）
+MAX_AGENT_SECONDS = 300  # 单个 ReAct 子 agent 的墙钟上限，超时保留已取得资料
 MAX_REVIEWS = 3  # 最大审核次数（规划审核与报告审核各自的上限，达到后强制放行）
 MAX_CRITIC_ROUNDS = 3
 MAX_GAP_QUERIES = 3
@@ -99,7 +101,9 @@ async def agent_reply(model, role, prompt, task, tools, trace):  # 跑完一整�
     trace(f"{role} HumanMessage · {task['task']}")  # 打印这条人类消息，标记当前步骤开始
     # 流回的是整段消息历史，记录旧长度后就能只读新增消息。
     messages = initial["messages"]  # 记下已知消息列表（下一轮用 history[len(messages):] 只取新增部分）
-    try:  # 包一层 try，捕获递归超限，避免整张图崩掉
+
+    async def consume():  # 把流式循环包成协程，便于同时加墙钟超时
+        nonlocal messages  # 更新外层记录的消息长度
         async for update in agent.astream(initial, config={"recursion_limit": MAX_AGENT_STEPS},  # 以流式方式跑子 agent，并限制最大递归步数
                                           stream_mode="values"):  # values 模式：每次拿到的是完整状态快照
             history = update["messages"]  # 本次快照里的完整消息历史
@@ -113,6 +117,12 @@ async def agent_reply(model, role, prompt, task, tools, trace):  # 跑完一整�
                     # 工具返回保留请求的 ID，多条请求也能逐条对上。
                     trace(f"{role} ToolMessage {message.name} {message.tool_call_id}")  # 打印工具名和被回应的调用 ID
             messages = history  # 更新"已知长度"，下一轮只读它之后的新消息
+
+    try:  # 同时限制递归步数与墙钟时间，避免单步无限重试
+        await asyncio.wait_for(consume(), timeout=MAX_AGENT_SECONDS)
+    except asyncio.TimeoutError:  # 单步超过墙钟上限
+        trace(f"{role} 超过 {MAX_AGENT_SECONDS}s，保留已取得资料。")  # 工具已写入的资料仍然保留
+        return ""  # 返回空串，表示本步骤没拿到最终总结
     except GraphRecursionError:  # 子 agent 循环次数超过 recursion_limit
         trace(f"{role} 工具轮次达到上限，保留已取得资料。")  # 提示循环被截断，但工具已写入的资料仍然保留
         return ""  # 返回空串，表示本步骤没拿到最终总结
@@ -158,7 +168,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
         messages = [  # 规划请求固定下来，重试时复用同一份提示
             ("system", "PLANNER：列 2–6 个具体任务。research 负责搜索并查读原文，processing 负责调用 Python。"  # 角色与任务类型约定
                        "processing 只用于可用 Python 完成的计算或数据处理；不要用 processing 写报告、整理结论或汇总摘要，报告由 reporter 完成。"
-                       "按用户原问题保留交付、计算和工具要求。搜索和查读同一主题不拆步。原问题明确要求计算或调用 Python 时，"  # 不把搜索和读页拆成两步
+                       "按用户原问题保留交付、计算和工具要求。搜索和查读同一主题不拆步；交叉核对、补充来源并入对应检索步骤，不单独成步。"  # 不把搜索和读页拆成两步
                        "必须有 processing，且将它安排在依赖的 research 之后。仅查资料的题可以只有 research。"  # 计算步骤要排在它所依赖的检索之后
                        "多跳任务：后一步要用前一步得到的版本号、日期、名称等再去查询或计算时，用 depends_on 填前序步骤的 0 起下标，"
                        "并在后一步的 description 里写明如何使用前序结论。depends_on 只能引用更早的步骤。"),
@@ -199,7 +209,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
             ("system", "PLAN_REVIEWER：审核研究计划。通过标准：覆盖用户原问题的全部子问题和限制；"  # 审核标准 1：需求覆盖度
                        "research 负责搜索并查读原文，processing 负责调用 Python；processing 必须排在它依赖的 research 之后；"  # 标准 2：任务类型与顺序
                        "processing 必须是可执行计算；写报告、整理结论、汇总不属于 processing，出现即判不通过。"
-                       "任务具体可执行、2–7 步，且不把同一主题的搜索和读页拆成两步；"  # 标准 3：粒度与步数
+                       "任务具体可执行、2–7 步，且不把同一主题的搜索和读页拆成两步；交叉核对应并入对应检索步骤，不单独成步；"  # 标准 3：粒度与步数
                        "depends_on 只能引用更早步骤，多跳依赖要在后续 description 中说明如何使用前序结论；"
                        "用户明确要求计算或调用 Python 时必须有 processing；仅查资料的题可以只有 research，不得因缺少 processing 判不通过。"
                        "不要要求增加汇总、写报告或整理结论的步骤，这些由 reporter 负责；也不得同时要求删除和新增同一类步骤。"
@@ -255,9 +265,12 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
         completed = [result for s in plan.steps if (result := s.execution_res) is not None]  # 收集所有已完成步骤的结果（海象运算符就地赋值）
         evidence = [row for result in completed for row in result.get("evidence", [])]  # 把这些结果里的证据拍平成一个列表
         results = []  # 记录每次 Python 工具的返回值，最后取最后一个作为最终计算值
-        task: dict = {"question": state["research_topic"], "task": step.title, "description": step.description}  # 基础任务包
-        prompt = ("CODER：读取已完成研究结果。用 python_repl_tool 写代码、观察返回并修正。"  # 角色约束：用 Python 工具算
+        today = date.today().isoformat()  # 统一注入当天日期，避免模型从网页推断“今天”
+        task: dict = {"question": state["research_topic"], "task": step.title, "description": step.description,
+                      "today": today}  # 基础任务包，带当天日期
+        prompt = (f"CODER：今天是 {today}。读取已完成研究结果。用 python_repl_tool 写代码、观察返回并修正。"  # 角色约束：用 Python 工具算
                   "把算式写在 result 的右侧，由工具计算。只需算术、单变量赋值和简单列表推导。"  # 限制代码风格，降低执行风险
+                  "涉及当前日期时直接使用上面给出的日期，不要从网页内容推断。"  # 防止日期漂移
                   "先写最短可执行表达式，避免放入自己预估的答案。")  # 禁止模型直接填自己猜的答案
         if not evidence:  # 一条已读原文都没有
             return finish_step(plan, index, {"summary": "没有已读原文，无法核对计算输入。",  # 说明无法核对计算输入
@@ -300,10 +313,12 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
         trace("reporter → Markdown")  # 打印里程碑
         sources = [row for step in plan.steps for row in (step.execution_res or {}).get("evidence", [])]  # 汇总所有步骤的证据
         references = "\n".join(f'- [{r["id"]}]({r["url"]})' for r in sources)  # 生成 Markdown 引用列表
-        report = note or "当前计划未生成可用总结。"  # 模型没输出时给兜底文案
+        body = note or "当前计划未生成可用总结。"  # 模型没输出时给兜底文案
+        report = body
         if references:  # 只有存在证据才追加附录
             report += "\n\n## 已读原文\n\n" + references  # 追加"已读原文"章节
-        return {"final_report": report}  # 写回最终报告，之后由边导向 report_review
+        # 审核只看 body；附录由程序生成，不参与模板与风格判定。
+        return {"final_report": report, "report_body": body}  # 写回最终报告，之后由边导向 report_review
 
     async def report_review(state):  # 报告审核节点：分别检查内容与风格，决定回 planner、回 reporter 还是结束
         plan = state["current_plan"]  # 取出当前计划，用于核对报告是否覆盖每一步结论
@@ -317,7 +332,7 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
                        "末尾『已读原文』附录由程序生成，不属于模型撰写内容，不参与模板判定。\n"
                        "只指出问题，不要重写报告；对应项通过时 feedback 留空。"),  # 只给意见、不改报告
             ("human", json.dumps({"topic": state["research_topic"], "question": state["question"],  # 审核输入：主题、原问题
-                                  "report": state.get("final_report", ""),  # 待审报告正文
+                                  "report": state.get("report_body") or state.get("final_report", ""),  # 只审模型正文，程序附录不参与
                                   "steps": [s.model_dump() for s in plan.steps]}, ensure_ascii=False)),  # 以及全部步骤结果，供核对数值
         ])
         if not review.content_ok:

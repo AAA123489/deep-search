@@ -71,6 +71,8 @@ class State(TypedDict):  # LangGraph 全局状态：各节点读写的共享字�
     research_topic: NotRequired[str]  # 可选：判断为需要调研时才有
     # 交给用户的文字，可以是澄清回复，也可以是带来源的报告。
     final_report: NotRequired[str]  # 可选：流程结束时才有
+    # 模型撰写的报告正文；审核只看这部分，程序追加的附录不参与审核。
+    report_body: NotRequired[str]  # 可选：reporter 生成正文后才写入
     plan_feedback: NotRequired[str]  # 可选：规划审核意见，planner 据此重规划
     plan_review_count: NotRequired[int]  # 可选：规划审核已执行次数，达到 MAX_REVIEWS 强制放行
     report_feedback: NotRequired[str]  # 可选：报告风格审核意见，reporter 据此重写
