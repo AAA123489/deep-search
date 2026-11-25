@@ -154,9 +154,9 @@ def write_summary():
             f"| {meta['id']} | {meta['category']} | {meta['status']} | "
             f"{meta['duration_sec']} | "
             f"{counts['searches']}/{counts['pages_read']}/{counts['python_calls']} | "
-            f"{meta['verdict']['plan_review_count']} | "
-            f"{meta['verdict']['report_review_count']} | "
-            f"{meta['verdict']['critic_round']} | "
+            f"{counts['plan_reviews']} | "
+            f"{counts['report_reviews']} | "
+            f"{counts['critic_rounds']} | "
             f"{meta['report_chars']} | {verdict_text(meta)} |"
         )
     header = (
