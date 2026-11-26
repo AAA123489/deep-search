@@ -277,7 +277,8 @@ def build_graph(model, web, trace=print, checkpointer=None):  # 组装并编译�
                                              "value": None, "status": "incomplete"})  # 标记该步骤未完成
         values = {"evidence": evidence}  # 给工具内部读取的上下文
         task.update(previous=[result["summary"] for result in completed], evidence=evidence)  # 把前序摘要与证据追加进任务包
-        prompt += "根据前序摘要及原文提取数值，写成代码中的字面量后调用工具计算。工具不支持 import、日期库或字符串解析。"  # 补充：数值要写死成字面量，工具能力有限
+        prompt += ("根据前序摘要及原文提取数值，写成代码中的字面量后调用工具计算。工具不支持 import 或字符串解析；"
+                   "需要日期差时直接用 date_diff(年,月,日,年,月,日)，不要手写序数公式。")  # 补充：数值写死成字面量，日期差用专用函数
         summary = await agent_reply(model, "coder", prompt, task, [python_tool(values, results, trace)], trace)  # 跑 ReAct，只提供一个 Python 工具
         return finish_step(plan, index, {"summary": summary or "计算步骤结束。", "value": results[-1] if results else None,  # 用最后一次工具返回值作为最终计算值
                                          "status": "done" if results else "incomplete"})  # 有工具返回值才算完成

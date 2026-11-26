@@ -3,8 +3,10 @@ import unittest
 from statistics import median
 
 from python_subset import run_python
+from tools import date_diff
 
-FUNCTIONS = {"sum": sum, "len": len, "min": min, "max": max, "median": median, "abs": abs}
+FUNCTIONS = {"sum": sum, "len": len, "min": min, "max": max, "median": median, "abs": abs,
+             "date_diff": date_diff}
 
 
 def run(code, values=None):
@@ -30,6 +32,14 @@ class SandboxAllowedTest(unittest.TestCase):
 
     def test_whitelisted_function(self):
         self.assertEqual(run("result = median([3, 1, 2])")["result"], 2)
+
+    def test_date_diff(self):
+        self.assertEqual(run("result = date_diff(2019, 10, 14, 2024, 10, 7)")["result"], 1820)
+        self.assertEqual(run("result = date_diff(2022, 10, 25, 2024, 10, 29)")["result"], 735)
+
+    def test_date_diff_rejects_invalid_date(self):
+        with self.assertRaises(ValueError):
+            run("result = date_diff(2019, 13, 1, 2024, 10, 7)")
 
 
 class SandboxRejectedTest(unittest.TestCase):

@@ -2,6 +2,7 @@
 import asyncio  # 用 to_thread / wait_for 把同步 SDK 调用转异步并加超时
 import json  # 序列化计算结果，检查是否可 JSON 化
 import os  # 读取环境变量里的 API Key
+from datetime import date  # 提供给计算工具的日期差函数
 from statistics import median  # 提供给计算工具的中位数函数
 from urllib.parse import urlsplit  # 拆解 URL，校验协议和主机名
 
@@ -81,18 +82,24 @@ def web_tools(web, sources, searched, trace):  # 构造本步骤的联网工具�
 
     return [web_search, read_page]  # 返回工具列表给 create_agent
 
+def date_diff(y1, m1, d1, y2, m2, d2):  # 安全的日期差：第一个日期到第二个日期的天数
+    """返回两个日期之间的天数差，日期非法时抛 ValueError 交给工具兜底。"""
+    return (date(y2, m2, d2) - date(y1, m1, d1)).days
+
+
 def python_tool(values, results, trace):  #给 agent 一个安全的计算器，让它可以做算术、统计和数据处理，并能拿到结构化结果 。
     """把本步骤可用数据交给工具，结果回到 ReAct 消息和外层步骤。"""
     @tool  # 装饰成 LangChain 工具
     def python_repl_tool(code: str) -> dict:  # 工具：执行受限的 Python 片段
-        """运行数据表达式。允许局部赋值、四则运算、索引、列表推导和 round/sum/len/min/max/median/abs。
-        输入变量见当前任务。最后用 result = ... 交回可序列化结果。
+        """运行数据表达式。允许局部赋值、四则运算、索引、列表推导和 round/sum/len/min/max/median/abs，
+        以及日期差 date_diff(年,月,日,年,月,日)。输入变量见当前任务。最后用 result = ... 交回可序列化结果。
         """  # 工具描述：告诉模型可用语法和取值约定
         trace(f"python_repl_tool {code}")  # 打印即将执行的代码
         try:  # 执行可能抛各种异常
             scope = run_python(code, values, {  # 在受限解释器中执行
                 "round": round, "sum": sum, "len": len, "min": min,  # 白名单函数
                 "max": max, "median": median, "abs": abs,  # 白名单函数
+                "date_diff": date_diff,  # 日期差，避免模型手写序数公式算错
             })
             result = scope["result"]  # 取模型写入的 result
             json.dumps(result, ensure_ascii=False, allow_nan=False)  # 校验结果可 JSON 序列化（NaN / Inf 也会被拒）
