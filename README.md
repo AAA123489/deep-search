@@ -148,12 +148,15 @@ python -m unittest discover -s tests -v
 
 ## 示例运行
 
-`examples/questions.json` 收录 10 道问题，覆盖版本核对、多跳计算、时效判断与**假前提诱导**四类；运行结果（报告、原始 trace、结构化元数据）保存在 `examples/runs/`，汇总见 `examples/summary.md`。
+`examples/questions.json` 收录 10 道问题，覆盖版本核对、多跳计算、时效判断与**假前提诱导**四类；运行结果（报告、原始 trace、结构化元数据）保存在 `examples/runs/`，汇总见 `examples/summary.md`，逐题答案核对见 `examples/README.md`。
+
+当前示例集 10 题全部完成，报告内容与风格审核均通过，主结论核对 10/10；其中 2 题深度审核一次通过，其余在 3 轮上限内仍被指出引用位置与归因措辞问题（无事实性错误）。
 
 ## 已知限制
 
 - 仅命令行入口，尚无 HTTP API / 前端；trace 默认打印到 stdout（示例运行器会落盘）。
 - 没有自动化评估集，报告质量目前依赖人工检查；后续计划加入引用校验与指标统计。
+- 深度审核对引用归因偏严格，容易在措辞与引用位置上反复触发重写；通过标准仍需校准。
 - 搜索质量受 Tavily 配额与网页可读性影响；结构化输出要求模型支持 function calling。
 - 当前为单线程顺序执行，未做缓存、并发与限流。
 

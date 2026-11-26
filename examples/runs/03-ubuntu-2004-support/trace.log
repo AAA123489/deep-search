@@ -1,0 +1,128 @@
+coordinator → Ubuntu 20.04 LTS 截至今天（当前日期）的标准支持是否已结束？若已结束，目前处于哪个支持阶段（如 ESM 扩展安全维护、Legacy 支持等），并给出各阶段起止时间。
+计划 检索 Ubuntu 20.04 LTS 官方生命周期与 ESM 时间线 [research] → 用 Python 计算当前所处阶段与各阶段剩余/已过时长 [processing]←[0]
+plan_review → 通过（第 1 次）
+research_team → 检索 Ubuntu 20.04 LTS 官方生命周期与 ESM 时间线
+researcher HumanMessage · 检索 Ubuntu 20.04 LTS 官方生命周期与 ESM 时间线
+researcher AIMessage.tool_calls web_search call_00_MKyT3wlRPeXpiYXEyG8g8705
+researcher AIMessage.tool_calls web_search call_01_0eriIKCgwEkXdh8qX4bg8013
+web_search Ubuntu 20.04 LTS release cycle end of standard support ESM
+web_search ubuntu.com/about/release-cycle Ubuntu 20.04 Focal Fossa ESM end date
+researcher ToolMessage web_search call_00_MKyT3wlRPeXpiYXEyG8g8705
+researcher ToolMessage web_search call_01_0eriIKCgwEkXdh8qX4bg8013
+researcher AIMessage.tool_calls read_page call_00_CwMOQaHOSldI2I1DPDMN3402
+researcher AIMessage.tool_calls read_page call_01_PaoEl8lyjVLl4paPc7H48614
+read_page https://ubuntu.com/project/docs/release-team/list-of-releases
+read_page https://ubuntu.com/about/release-cycle
+read_page ← 1-1
+researcher ToolMessage read_page call_00_CwMOQaHOSldI2I1DPDMN3402
+researcher ToolMessage read_page call_01_PaoEl8lyjVLl4paPc7H48614
+researcher AIMessage.tool_calls web_search call_00_Iv3tQGobl8o3OpdAOXDp2345
+researcher AIMessage.tool_calls read_page call_01_e5ZXhdpJu4v3PAKyc3eK9005
+web_search "release-cycle" ubuntu.com 20.04 LTS Legacy support add-on 12 years 2035
+read_page https://ubuntu.com/blog/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare
+read_page ← 1-2
+researcher ToolMessage web_search call_00_Iv3tQGobl8o3OpdAOXDp2345
+researcher ToolMessage read_page call_01_e5ZXhdpJu4v3PAKyc3eK9005
+researcher AIMessage.tool_calls read_page call_00_O3hiQh5WShNfgTdje7rD2212
+researcher AIMessage.tool_calls read_page call_01_XOjjcsigIfUSn62QQl347208
+read_page https://ubuntu.com/about/release-cycle
+read_page https://endoflife.date/ubuntu
+read_page ← 1-3
+read_page ← 1-4
+researcher ToolMessage read_page call_00_O3hiQh5WShNfgTdje7rD2212
+researcher ToolMessage read_page call_01_XOjjcsigIfUSn62QQl347208
+researcher AIMessage.tool_calls web_search call_00_LPTZRYXDdbgpBYyyqLnG7766
+researcher AIMessage.tool_calls web_search call_01_UUmprR64L1KF7YkVxs1h9966
+web_search Canonical announcement Ubuntu LTS 15 years Legacy support add-on November 2025 20.04 2035
+web_search wiki.ubuntu.com FocalFossa release schedule end of life April 2035
+researcher ToolMessage web_search call_00_LPTZRYXDdbgpBYyyqLnG7766
+researcher ToolMessage web_search call_01_UUmprR64L1KF7YkVxs1h9966
+researcher AIMessage.tool_calls read_page call_00_yCizwKZR4kfK0sTBEojU6971
+read_page https://ubuntu.com/blog/canonical-expands-total-coverage-for-ubuntu-lts-releases-to-15-years-with-legacy-add-on
+read_page ← 1-5
+researcher ToolMessage read_page call_00_yCizwKZR4kfK0sTBEojU6971
+researcher AIMessage · 结束当前步骤
+research_team → 用 Python 计算当前所处阶段与各阶段剩余/已过时长
+coder HumanMessage · 用 Python 计算当前所处阶段与各阶段剩余/已过时长
+coder AIMessage.tool_calls python_repl_tool call_00_q1krHBUBNFHl1M9QYvH02595
+python_repl_tool 
+today = (2026,11,26)
+release = (2020,4,23)
+std_end = (2025,5,31)
+esm_end = (2030,4,23)
+legacy_end = (2035,4,23)
+
+d_since_std = date_diff(*std_end, *today)
+d_to_esm = date_diff(*today, *esm_end)
+d_esm_total = date_diff(*std_end, *esm_end)
+d_legacy_total = date_diff(*esm_end, *legacy_end)
+d_since_release = date_diff(*release, *today)
+d_to_legacy = date_diff(*today, *legacy_end)
+
+result = {
+ "days_since_std_end": d_since_std,
+ "months_since_std_end": round(d_since_std/30.44,1),
+ "days_to_esm_end": d_to_esm,
+ "months_to_esm_end": round(d_to_esm/30.44,1),
+ "esm_elapsed_pct": round(100*d_since_std/d_esm_total,1),
+ "esm_total_days": d_esm_total,
+ "legacy_total_days": d_legacy_total,
+ "days_since_release": d_since_release,
+ "years_since_release": round(d_since_release/365.25,2),
+ "days_to_legacy_end": d_to_legacy,
+}
+
+python_repl_tool ← ValueError：不允许的 Python 语法：Starred
+coder ToolMessage python_repl_tool call_00_q1krHBUBNFHl1M9QYvH02595
+coder AIMessage.tool_calls python_repl_tool call_00_DJJjGSJpVRMr6GtNp5KI2704
+python_repl_tool 
+d_since_std = date_diff(2025,5,31,2026,11,26)
+d_to_esm = date_diff(2026,11,26,2030,4,23)
+d_esm_total = date_diff(2025,5,31,2030,4,23)
+d_legacy_total = date_diff(2030,4,23,2035,4,23)
+d_since_release = date_diff(2020,4,23,2026,11,26)
+d_to_legacy = date_diff(2026,11,26,2035,4,23)
+d_std_total = date_diff(2020,4,23,2025,5,31)
+
+result = {
+ "days_since_std_end": d_since_std,
+ "months_since_std_end": round(d_since_std/30.44,1),
+ "days_to_esm_end": d_to_esm,
+ "months_to_esm_end": round(d_to_esm/30.44,1),
+ "esm_elapsed_pct": round(100*d_since_std/d_esm_total,1),
+ "esm_total_days": d_esm_total,
+ "legacy_total_days": d_legacy_total,
+ "days_since_release": d_since_release,
+ "years_since_release": round(d_since_release/365.25,2),
+ "days_to_legacy_end": d_to_legacy,
+ "std_total_days": d_std_total,
+}
+
+python_repl_tool ← {"days_since_std_end": 544, "months_since_std_end": 17.9, "days_to_esm_end": 1244, "months_to_esm_end": 40.9, "esm_elapsed_pct": 30.4, "esm_total_days": 1788, "legacy_total_days": 1826, "days_since_release": 2408, "years_since_release": 6.59, "days_to_legacy_end": 3070, "std_total_days": 1864}
+coder ToolMessage python_repl_tool call_00_DJJjGSJpVRMr6GtNp5KI2704
+coder AIMessage · 结束当前步骤
+research_team → reporter
+reporter → Markdown
+report_review → 通过（第 1 次）
+critic → 需重写（第 1 次）
+critic 意见 报告整体结论正确、结构清晰，引用 ID 均可在证据中找到。需修正以下问题：
+
+1. 引用与原文不符（重要）：报告开头写「Canonical 官方 release-cycle 页面显示 20.04 LTS 的标准安全维护止于 2025 年 5 月，ESM 至 2030 年 5 月，Legacy add-on 至 2035 年 5 月 [1-4]」，但 [1-4] 原文只写「May 2025 / May 2030 / May 2035」，并未出现「2025 年 5 月 31 日」；而报告紧接着写「Canonical 博客明确标准支持于 2025 年 5 月 31 日结束 [1-2]」——[1-2] 确实写 31 May 2025，但该博客日期为 2024-11-21，标题却称「has ended」，属预告性表述，建议注明「博客（2024-11-21 发布）称标准支持于 2025-05-31 结束」。请把「2025-05-31」的出处统一归到 [1-2] 与 [1-3]，不要挂在 [1-4] 上。
+
+2. 表格中「ESM 扩展安全维护 2025-05-31 → 2030-04-23」与步骤摘
+reporter → Markdown
+report_review → 通过（第 1 次）
+critic → 需重写（第 2 次）
+critic 意见 整体结论正确、引用可追溯，但有几处需修正：
+
+1. 引用 [1-2] 的日期与原文不符：报告写「Canonical 博客（2024-11-21 发布）」，原文页面显示 "21 November 2024"，即 2024-11-21，这一点正确；但报告正文「依据」段写「Canonical 博客（2024-11-21 发布）称标准支持于 2025-05-31 结束」——原文标题为 "Ubuntu 20.04 LTS Standard Support has ended. Here's how to prepare."，正文称 "has reached the end of its standard five-year support window on 31 May 2025"，属预告性表述，建议措辞改为「宣布标准支持将于 2025-05-31 结束」，避免与「已结束」混淆。
+
+2. 表格中「标准安全维护 2020-04-23 → 2025-05-31，共 1864 天」与「ESM 2025-05-31 → 2030-04-23」存在边界重叠（同一天既算标准支持结束又算 ESM 开始），建
+reporter → Markdown
+report_review → 通过（第 1 次）
+critic → 需重写（第 3 次）
+critic 意见 整体结论正确、时间线完整，引用 ID 均可在证据中找到。需修正以下问题：
+
+1. 引用位置错误（重要）：报告开头「需注意 ESM 与 Legacy 均属 Ubuntu Pro 付费订阅内容，若不购买，ESM 结束后系统将不再获得安全更新 [1-2][1-5]」——[1-5] 原文并未说明"不购买则无安全更新"，该句只由 [1-2]（"Running Ubuntu 20.04 without ESM would mean you no longer receive security updates"）支持；且 [1-2] 原文说的是"without ESM"，不是"ESM 结束后"。建议改为「若不订阅 Ubuntu Pro 获取 ESM，系统将不再获得安全更新 [1-2]」，并删去 [1-5]。另需注意 [1-2] 称 Ubuntu Pro 对个人使用免费（最多 5 台机器），"付费订阅"表述宜改为"Ubuntu Pro 订阅（个人/小规模使用免费，企业付费）[1-2]"。
+
+2. 时间线表与正文口径不一致：表中 ESM 写「2025-06-01 起 → 2030 年 5 月」，Lega

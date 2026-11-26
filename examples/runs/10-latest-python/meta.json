@@ -1,0 +1,49 @@
+{
+  "id": "10-latest-python",
+  "category": "时效判断",
+  "question": "截至今天，最新发布的 Python 稳定版本是哪个？请给出发布日期和来源。",
+  "expected": "以检索结果为准，应为 2026 年 10 月发布的最新 3.x 稳定版",
+  "checks": [
+    "区分稳定版与预发布版",
+    "日期与今天一致",
+    "来源可回溯"
+  ],
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-11-26T09:41:20+08:00",
+  "duration_sec": 83.7,
+  "research_topic": "截至今天最新发布的 Python 稳定版本是哪个？请给出该版本的发布日期和来源。",
+  "counts": {
+    "searches": 10,
+    "pages_read": 10,
+    "python_calls": 17,
+    "plan_reviews": 3,
+    "report_reviews": 2,
+    "critic_rounds": 1,
+    "gap_queries": 0,
+    "trace_lines": 175
+  },
+  "verdict": {
+    "plan_review_count": 2,
+    "plan_feedback": "",
+    "report_review_count": 2,
+    "report_content_ok": true,
+    "report_style_ok": true,
+    "critic_round": 1,
+    "critic_passed": true,
+    "critic_feedback": ""
+  },
+  "steps": [
+    {
+      "index": 1,
+      "title": "检索并交叉核对最新 Python 稳定版本号、发布日期与来源",
+      "type": "research",
+      "depends_on": [],
+      "status": "done",
+      "evidence_count": 4,
+      "value": null,
+      "summary_chars": 1787
+    }
+  ],
+  "report_chars": 1133
+}
