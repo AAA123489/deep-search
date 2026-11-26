@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 9 · 择居报告风格参考</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9eae5; color: #212720; font-family: "Microsoft YaHei", sans-serif; }
+  main { max-width: 1440px; margin: auto; padding: 40px clamp(16px, 4vw, 56px) 56px; }
+  h1 { font-size: clamp(26px, 4vw, 44px); margin: 0 0 10px; line-height: 1.18; }
+  header p { max-width: 66ch; margin: 0; color: #495349; line-height: 1.7; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+  figure { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+  figcaption { flex: 1; padding: 13px 16px; background: #fff; border: 1px solid #cdd2c8; border-top: 0; font-size: 14px; line-height: 1.6; }
+  figcaption strong { margin-right: .6em; }
+  .sample { min-height: 352px; padding: clamp(18px, 2.8vw, 32px); }
+  .sample h2 { margin: 8px 0 14px; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; }
+  .sample h3, .sample p { margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+  .meta, .detail { font-size: 13px; line-height: 1.65; }
+  .cities { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .metric { display: block; margin: 8px 0 5px; font-size: clamp(19px, 2.8vw, 30px); line-height: 1.2; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
+  th, td { padding: 8px 4px; text-align: left; }
+  .dashboard { color: #eaf4ff; background: #101d32; }
+  .dashboard .eyebrow, .dashboard .metric { color: #69f1ce; }
+  .dashboard .cities section { padding: 12px; background: #1e3451; border: 1px solid #486783; border-radius: 9px; }
+  .dashboard .cities section:last-child .metric { color: #ffda88; }
+  .dashboard table { margin-top: 10px; color: #dbe9f9; }
+  .dashboard tr + tr { border-top: 1px solid #354c65; }
+  .notebook { color: #392d21; background: #f8eed9; border-top: 6px solid #a34a33; }
+  .notebook h2 { font-family: "SimSun", "Songti SC", serif; }
+  .notebook .eyebrow { color: #8c392a; }
+  .notes { margin: 0; }
+  .notes div { border-top: 1px solid #c9b99e; padding: 10px 0; }
+  .notes dt { font-weight: 700; font-size: 14px; }
+  .notes dd { margin: 4px 0 0; font-size: 13px; }
+  .notebook .detail { border-left: 4px solid #a34a33; padding: 5px 9px; background: #f0dfc2; }
+  .guide { color: #153d35; background: #e3eee7; }
+  .guide .eyebrow { color: #1d5c4a; }
+  .guide .cities section { padding: 14px 12px; background: #f7fcf7; border-radius: 4px 18px 4px 4px; border-left: 4px solid #33836c; }
+  .guide .cities section:last-child { border-left-color: #a26832; }
+  .guide ul { padding: 0; margin: 12px 0; list-style: none; font-size: 13px; line-height: 1.85; }
+  .guide .detail { margin-top: 12px; }
+  .tribune { color: #26232c; background: #f5f2f8; border-top: 6px solid #583b6b; }
+  .tribune .eyebrow { color: #654274; }
+  .tribune .verdict { padding: 8px 12px; border-left: 4px solid #583b6b; background: #e7ddec; font-weight: 700; line-height: 1.5; }
+  .tribune table { margin-top: 9px; }
+  .tribune thead { border-bottom: 2px solid #583b6b; }
+  .tribune tbody tr { border-bottom: 1px solid #ccc1d3; }
+  .tribune .detail { margin-top: 8px; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr; gap: 18px; } .sample { min-height: auto; } }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: white; print-color-adjust: exact; }
+    main { max-width: none; padding: 0; }
+    .gallery { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .sample { min-height: auto; padding: 14px; }
+    .sample h2 { font-size: 20px; }
+    figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>同一份择居报告，四种页面设计</h1>
+    <p>杭州与成都的应届 AI 算法工程师场景。金额和资料为课堂示例，单位为元/月。杭州结余按税前薪资减去月租和生活费估算。成都缺少租金资料。</p>
+  </header>
+  <div class="gallery">
+    <figure>
+      <article class="sample dashboard" aria-labelledby="dashboard-title">
+        <p class="eyebrow">择居决策台</p>
+        <h2 id="dashboard-title">两城每月大约剩多少</h2>
+        <div class="cities">
+          <section><h3>杭州</h3><strong class="metric">9,500 元</strong><p class="meta">税前口径月结余估算</p></section>
+          <section><h3>成都</h3><strong class="metric">资料不足</strong><p class="meta">缺少合租月租样本</p></section>
+        </div>
+        <table aria-label="结余计算输入">
+          <thead><tr><th scope="col">指标</th><th scope="col">杭州</th><th scope="col">成都</th></tr></thead>
+          <tbody><tr><th scope="row">税前薪资</th><td>14,000</td><td>11,000</td></tr><tr><th scope="row">合租月租</th><td>1,800</td><td>缺样本</td></tr><tr><th scope="row">生活费</th><td>2,700</td><td>2,400</td></tr></tbody>
+        </table>
+      </article>
+      <figcaption><strong>决策面板</strong>先展示月结余和缺项。适合用户一眼判断两城能否比较。</figcaption>
+    </figure>
+    <figure>
+      <article class="sample notebook" aria-labelledby="notebook-title">
+        <p class="eyebrow">择居研究笔记</p>
+        <h2 id="notebook-title">先看数字从哪里来</h2>
+        <dl class="notes">
+          <div><dt>岗位报价 · 模拟招聘样本</dt><dd>杭州 14,000 元，成都 11,000 元，均为税前月薪。</dd></div>
+          <div><dt>租住成本 · 模拟合租样本</dt><dd>杭州 1,800 元。成都未取得同口径合租月租。</dd></div>
+          <div><dt>日常开销 · 模拟生活预算</dt><dd>杭州 2,700 元，成都 2,400 元，均不含房租。</dd></div>
+        </dl>
+        <p class="detail">杭州估算可剩 9,500 元。成都需要补齐租金才能比较月结余。</p>
+      </article>
+      <figcaption><strong>编辑式研究笔记</strong>先展示证据类别与口径。适合想查清数字依据的读者。</figcaption>
+    </figure>
+    <figure>
+      <article class="sample guide" aria-labelledby="guide-title">
+        <p class="eyebrow">城市生活指南</p>
+        <h2 id="guide-title">去杭州，还是去成都？</h2>
+        <div class="cities">
+          <section><h3>杭州</h3><ul><li>薪资　14,000</li><li>合租　1,800</li><li>生活　2,700</li></ul><strong>估算剩 9,500 元</strong></section>
+          <section><h3>成都</h3><ul><li>薪资　11,000</li><li>合租　待补</li><li>生活　2,400</li></ul><strong>月结余待计算</strong></section>
+        </div>
+        <p class="detail">同一张城市卡汇总收入、租住和日常开销。</p>
+      </article>
+      <figcaption><strong>城市卡片</strong>先看每座城的完整画像。适合按城市浏览，手机端可以逐张查看。</figcaption>
+    </figure>
+    <figure>
+      <article class="sample tribune" aria-labelledby="tribune-title">
+        <p class="eyebrow">两城对照报告</p>
+        <h2 id="tribune-title">先核对三项生活账</h2>
+        <p class="verdict">成都租金待补，两城结余暂无法比较。</p>
+        <table aria-label="杭州和成都对照">
+          <thead><tr><th scope="col">比较项</th><th scope="col">杭州</th><th scope="col">成都</th></tr></thead>
+          <tbody><tr><th scope="row">税前薪资</th><td>14,000</td><td>11,000</td></tr><tr><th scope="row">合租月租</th><td>1,800</td><td>待补</td></tr><tr><th scope="row">非租金生活费</th><td>2,700</td><td>2,400</td></tr><tr><th scope="row">月结余估算</th><td>9,500</td><td>资料不足</td></tr></tbody>
+        </table>
+        <p class="detail">按项目横向比较，保留每一项原始口径。</p>
+      </article>
+      <figcaption><strong>对照简报</strong>先给比较边界，再逐项横看两城。适合课堂投屏和复核。</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

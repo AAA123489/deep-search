@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Research · 深度研究</title>
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+
+<!-- 对话首页 -->
+<section id="view-home" class="view">
+  <div class="home-card">
+    <p class="eyebrow">DEEP RESEARCH</p>
+    <h1>想研究什么？</h1>
+    <p class="subtitle">输入一个问题，系统会自动规划、联网检索、计算并产出带可回溯引用的报告。</p>
+    <textarea id="question-input" rows="5"
+      placeholder="例如：Python 3.8.0 和 3.13.0 的正式发布日期分别是哪一天？"></textarea>
+    <div id="config-status" class="config-status"></div>
+    <div class="home-actions">
+      <button id="parse-btn" class="primary">解析需求</button>
+    </div>
+    <div id="home-error" class="error hidden"></div>
+  </div>
+</section>
+
+<!-- 计划确认 -->
+<section id="view-plan" class="view hidden">
+  <header class="plan-header">
+    <div class="plan-heading">
+      <p class="eyebrow">研究计划</p>
+      <h2 id="plan-topic"></h2>
+      <p id="plan-question" class="muted"></p>
+    </div>
+    <div class="actions">
+      <button id="edit-toggle-btn" class="ghost">编辑计划</button>
+      <button id="regenerate-btn" class="ghost">重新生成</button>
+      <button id="back-home-btn" class="ghost">修改问题</button>
+      <button id="start-btn" class="primary">开始研究</button>
+    </div>
+  </header>
+  <ol id="plan-steps" class="plan-steps"></ol>
+  <div class="plan-footer">
+    <button id="save-plan-btn" class="primary hidden">保存计划</button>
+    <button id="cancel-edit-btn" class="ghost hidden">取消</button>
+  </div>
+  <div id="plan-error" class="error hidden"></div>
+</section>
+
+<!-- 执行工作台 -->
+<section id="view-workbench" class="view hidden">
+  <header class="wb-header">
+    <div class="wb-heading">
+      <p class="eyebrow">执行工作台</p>
+      <h2 id="wb-title"></h2>
+    </div>
+    <div class="actions">
+      <button id="follow-btn" class="ghost hidden">跟随当前步骤</button>
+      <button id="new-btn" class="ghost">新研究</button>
+      <button id="download-btn" class="ghost" disabled>下载报告</button>
+    </div>
+  </header>
+  <div class="wb-body">
+    <aside class="rail" id="rail"></aside>
+    <main class="detail" id="detail">
+      <div id="step-detail" class="pane hidden"></div>
+      <div id="report-pane" class="pane hidden"></div>
+    </main>
+  </div>
+</section>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -33,6 +33,14 @@ def main():  # 同步入口：解析参数、跑流程、输出结果
         critic_feedback = (result.get("critic_feedback") or "").strip()
         if critic_feedback:
             print(f"深度审核意见：{critic_feedback}", file=sys.stderr)
+    unresolved = result.get("critic_unresolved") or []
+    if unresolved:
+        print("提示：深度审核记录了未解决问题（不阻塞）：" + "；".join(unresolved)[:500],
+              file=sys.stderr)
+    downgraded = result.get("critic_downgraded") or []
+    if downgraded:
+        print(f"提示：深度审核有 {len(downgraded)} 条意见无法被程序锚定到原文，"
+              "已降级为建议（不阻塞）。", file=sys.stderr)
     if args.output:  # 指定了输出文件
         args.output.write_text(result["final_report"] + "\n", encoding="utf-8")  # 把报告写入文件
     print("\n" + result["final_report"])  # 同时打印到控制台

@@ -10,50 +10,54 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-25T16:21:56+08:00",
-  "duration_sec": 135.7,
-  "research_topic": "Python 3.8.0 与 Python 3.13.0 的正式发布日期分别是哪一天？请分别给出可回溯的来源（如 python.org 官方发布公告/下载页面、PEP 文档等）。",
+  "started_at": "2026-11-26T10:52:55+08:00",
+  "duration_sec": 40.9,
+  "research_topic": "Python 3.8.0 与 Python 3.13.0 的正式发布日期分别是哪一天？请分别给出可回溯的来源（如官方发布公告、PEP、python.org 下载页或邮件列表公告）。",
   "counts": {
-    "searches": 10,
+    "searches": 9,
     "pages_read": 8,
     "python_calls": 0,
     "plan_reviews": 2,
-    "report_reviews": 4,
-    "critic_rounds": 3,
+    "report_reviews": 2,
+    "critic_rounds": 1,
     "gap_queries": 0,
-    "trace_lines": 96
+    "parallel_batches": 1,
+    "trace_lines": 85
   },
   "verdict": {
     "plan_review_count": 2,
     "plan_feedback": "",
-    "report_review_count": 0,
+    "report_review_count": 2,
     "report_content_ok": true,
     "report_style_ok": true,
-    "critic_round": 3,
-    "critic_passed": false,
-    "critic_feedback": "核心结论（3.8.0 = 2019-10-14，3.13.0 = 2024-10-07）与证据一致，引用 ID 均存在且原文支持。需修正以下问题：\n\n1. 引用位置错误：报告开头称 3.13.0 见下载页“Release date: Oct. 7, 2024”、PEP 719、What's New，但把下载页标为 [2-2]、PEP 719 标为 [2-1]，顺序与后文“3.13.0 见下载页…[2-2][2-1][2-3]”虽一致，但正文“PEP 719 的‘3.13.0 final: Monday, 2024-10-07’”一句应明确标注 [2-1]，请统一核对每句引用与来源对应关系，避免读者混淆。\n\n2. 事实性错误（需改写）：报告称“PEP 719 记载 3.13.18 的日期为 2026-10-25，截至查证日（2026-11-25）为最新版本”。证据 2-1 中 3.13.18 日期为“Sunday, 2026-10-25”，但 2026-10-25 是星期日，与“Sunday”一致，此点无误；然而“为最新版本”属推断，PEP 719 原文未声明其为最新，建议改为“PEP 719 列出的最新条目为 3.13.18（2026-10-25）”，并注明这是 PEP 列表中的最后一条，而非官方“最新版本”声明。\n\n3. 表述不严谨：报告称“3.13 的安全更新将持续到约 2029 年 10 月，即 3.13.0 最终版发布后约五年”——PEP 719 原文为“until 5 years after the release of 3.13.0 final, so until approximately October 2029”，表述可保留，但建议直接引用原文措辞。\n\n4. 关于 3.8.0 生命周期：报告称“下载页提示 3.8.0 已于 2024-10-07 到达生命周期终点”，证据 1-1 原文为“Python 3.8.0 reached end-of-life on 2024-10-07”，一致；但 PEP 569 原文为“As of 2024-10-07, 3.8 has reached the end-of-life phase”，指的是 3.8 系列而非 3.8.0 单版本，建议措辞区分“3.8 系列”与“3.8.0”。\n\n5. 3.13.0 发布公告部分：报告称“Python Insider 博客…与 discuss.python.org 发布帖…均以‘Python 3.13.0 is now available’宣布发布”，证据 2-5 标题为“Python 3.13.0 (final) released”，正文首行为“Python 3.13.0 is now available”，表述可接受，但建议明确“博客标题为…，正文首行为…”，避免读者误以为标题即该句。\n\n6. 建议补充：报告未提及 python.org 下载总览页（https://www.python.org/downloads）中“Python 3.13.0 — Oct. 7, 2024”的佐证（步骤 2 摘要中已记录），可作为额外交叉验证来源补入，增强可回溯性。\n\n以上均可通过改写报告解决，无需补查。"
+    "critic_round": 1,
+    "critic_passed": true,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
       "index": 1,
-      "title": "查证 Python 3.8.0 正式发布日期及可回溯来源",
+      "title": "检索 Python 3.8.0 正式发布日期及可回溯来源",
       "type": "research",
       "depends_on": [],
       "status": "done",
       "evidence_count": 3,
       "value": null,
-      "summary_chars": 1367
+      "summary_chars": 1936
     },
     {
       "index": 2,
-      "title": "查证 Python 3.13.0 正式发布日期及可回溯来源",
+      "title": "检索 Python 3.13.0 正式发布日期及可回溯来源",
       "type": "research",
       "depends_on": [],
       "status": "done",
       "evidence_count": 5,
       "value": null,
-      "summary_chars": 2138
+      "summary_chars": 3419
     }
   ],
-  "report_chars": 2478
+  "report_chars": 1846
 }

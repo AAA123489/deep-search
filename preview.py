@@ -79,6 +79,9 @@ async def inspect():  # 默认在 reporter 前暂停，打印研究结果后再�
     critic_feedback = state.get("critic_feedback", "").strip()
     if critic_feedback:
         print(f"深度审核意见：{critic_feedback}")
+    unresolved = state.get("critic_unresolved") or []
+    if unresolved:
+        print("未解决问题（不阻塞）：" + "；".join(unresolved)[:500])
     queries = state.get("critique_queries", [])
     if queries:
         print("待补查：" + "；".join(queries))

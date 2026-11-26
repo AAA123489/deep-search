@@ -1,81 +1,53 @@
 coordinator → 核实 Python 3.8.0 与 Python 3.13.0 的正式发布日期，并计算两者相差的天数
-计划 检索并查读 Python 3.8.0 与 3.13.0 的官方发布日期 [research] → 用 Python 计算两个发布日期的相差天数 [processing]←[0]
+计划 检索核实 Python 3.8.0 与 3.13.0 的正式发布日期 [research] → 用 Python 计算两日期相差天数 [processing]←[0]
 plan_review → 通过（第 1 次）
-research_team → 检索并查读 Python 3.8.0 与 3.13.0 的官方发布日期
-researcher HumanMessage · 检索并查读 Python 3.8.0 与 3.13.0 的官方发布日期
-researcher AIMessage.tool_calls web_search call_00_2irK13mEnPSX85UtEV169821
-researcher AIMessage.tool_calls web_search call_01_901xpAmkwVng6w9hwlwI0074
-web_search PEP 569 Python 3.8 release schedule 3.8.0 final date
-web_search PEP 719 Python 3.13 release schedule 3.13.0 final date
-researcher ToolMessage web_search call_00_2irK13mEnPSX85UtEV169821
-researcher ToolMessage web_search call_01_901xpAmkwVng6w9hwlwI0074
-researcher AIMessage.tool_calls read_page call_00_GI1sByQnnqJAY5Otf7Fk3917
-researcher AIMessage.tool_calls read_page call_01_3fc0w62b8WNWFKkwSL1d9997
-read_page https://peps.python.org/pep-0569
-read_page https://peps.python.org/pep-0719
+research_team → 检索核实 Python 3.8.0 与 3.13.0 的正式发布日期
+researcher HumanMessage · 检索核实 Python 3.8.0 与 3.13.0 的正式发布日期
+researcher AIMessage.tool_calls web_search call_00_iYt6MlbrNZ9otK9feN4I2739
+researcher AIMessage.tool_calls web_search call_01_4onPhTNzAoj2YT9TqQw89574
+web_search Python 3.8.0 release date python.org announcement
+web_search Python 3.13.0 release date python.org announcement
+researcher ToolMessage web_search call_00_iYt6MlbrNZ9otK9feN4I2739
+researcher ToolMessage web_search call_01_4onPhTNzAoj2YT9TqQw89574
+researcher AIMessage.tool_calls read_page call_00_ZdBmMmuMOcppTvJtyKx07933
+researcher AIMessage.tool_calls read_page call_01_35Ro6UvEWXwaFhOrj45O3903
+researcher AIMessage.tool_calls read_page call_02_TNxLKplM7hdSVywo2VuJ2579
+researcher AIMessage.tool_calls read_page call_03_Bmj6R4cL5yzBAdGnB1G82441
+read_page https://www.python.org/downloads/release/python-380
 read_page ← 1-1
-read_page ← 1-2
-researcher ToolMessage read_page call_00_GI1sByQnnqJAY5Otf7Fk3917
-researcher ToolMessage read_page call_01_3fc0w62b8WNWFKkwSL1d9997
-researcher AIMessage.tool_calls read_page call_00_KKw9pNBidzl5qN1LAlH57955
-researcher AIMessage.tool_calls read_page call_01_omZJHp0zO06wmTRwHEdO4922
-read_page https://docs.python.org/3/whatsnew/3.8.html
-read_page https://docs.python.org/3/whatsnew/3.13.html
-read_page ← 1-3
-researcher ToolMessage read_page call_00_KKw9pNBidzl5qN1LAlH57955
-researcher ToolMessage read_page call_01_omZJHp0zO06wmTRwHEdO4922
-researcher AIMessage.tool_calls web_search call_00_o5FQgzIrjc9gunAk7Rt78665
-researcher AIMessage.tool_calls web_search call_01_hvWxlbzj9oy2nq4ZYq3K5326
-web_search docs.python.org whatsnew 3.8 "Python 3.8 was released on"
-web_search python.org downloads release python-3.8.0 "Oct. 14, 2019"
-researcher ToolMessage web_search call_00_o5FQgzIrjc9gunAk7Rt78665
-researcher ToolMessage web_search call_01_hvWxlbzj9oy2nq4ZYq3K5326
-researcher AIMessage.tool_calls read_page call_00_E5X8O7s7QjDxQgJSA4oE8687
-researcher AIMessage.tool_calls read_page call_01_8DMuKxGEHhq0tLieVzF44173
 read_page https://www.python.org/downloads/release/python-3130
-read_page https://www.python.org/doc/versions
+read_page ← 1-2
+read_page https://peps.python.org/pep-0569/
+read_page https://peps.python.org/pep-0719/
+researcher ToolMessage read_page call_00_ZdBmMmuMOcppTvJtyKx07933
+researcher ToolMessage read_page call_01_35Ro6UvEWXwaFhOrj45O3903
+researcher ToolMessage read_page call_02_TNxLKplM7hdSVywo2VuJ2579
+researcher ToolMessage read_page call_03_Bmj6R4cL5yzBAdGnB1G82441
+researcher AIMessage.tool_calls web_search call_00_2dJxcXQOyekKyEwHJS3V9990
+researcher AIMessage.tool_calls web_search call_01_fNep4jkMTtlCybY9Shc22810
+web_search PEP 569 Python 3.8 Release Schedule final release date
+web_search PEP 719 Python 3.13 Release Schedule 3.13.0 final October 2024
+researcher ToolMessage web_search call_00_2dJxcXQOyekKyEwHJS3V9990
+researcher ToolMessage web_search call_01_fNep4jkMTtlCybY9Shc22810
+researcher AIMessage.tool_calls read_page call_00_HdoVTzGJwVihBZ0IsiYj6679
+researcher AIMessage.tool_calls read_page call_01_gpQavnap7eUOfx7lQAaz3462
+read_page https://peps.python.org/pep-0569
+read_page ← 1-3
+read_page https://peps.python.org/pep-0719
 read_page ← 1-4
-researcher ToolMessage read_page call_00_E5X8O7s7QjDxQgJSA4oE8687
-researcher ToolMessage read_page call_01_8DMuKxGEHhq0tLieVzF44173
-researcher AIMessage.tool_calls web_search call_00_aUceU6rCxzT5JGDRqQNi1017
-web_search "Python 3.13.0" python.org downloads release "Oct. 7, 2024" stable release
-researcher ToolMessage web_search call_00_aUceU6rCxzT5JGDRqQNi1017
+researcher ToolMessage read_page call_00_HdoVTzGJwVihBZ0IsiYj6679
+researcher ToolMessage read_page call_01_gpQavnap7eUOfx7lQAaz3462
 researcher AIMessage · 结束当前步骤
-research_team → 用 Python 计算两个发布日期的相差天数
-coder HumanMessage · 用 Python 计算两个发布日期的相差天数
-coder AIMessage.tool_calls python_repl_tool call_00_2iyYjDJBjzQnZYZ5KRLw8638
+research_team → 用 Python 计算两日期相差天数
+coder HumanMessage · 用 Python 计算两日期相差天数
+coder AIMessage.tool_calls python_repl_tool call_00_ltj35j9hbDRwYvr8AdV56286
 python_repl_tool d = date_diff(2019,10,14,2024,10,7)
-o1 = date_diff(1970,1,1,2019,10,14)
-o2 = date_diff(1970,1,1,2024,10,7)
-result = {"diff": d, "ord_3_8_0": o1+1, "ord_3_13_0": o2+1, "check": o2-o1}
-python_repl_tool ← {"diff": 1820, "ord_3_8_0": 18184, "ord_3_13_0": 20004, "check": 1820}
-coder ToolMessage python_repl_tool call_00_2iyYjDJBjzQnZYZ5KRLw8638
+result = {'diff': d, 'abs': abs(d), 'direction': '3.13.0 晚于 3.8.0' if d>0 else '3.8.0 晚于 3.13.0', 'years_check': date_diff(2019,10,14,2024,10,14), 'minus7': date_diff(2019,10,14,2024,10,14)-7}
+python_repl_tool ← {"diff": 1820, "abs": 1820, "direction": "3.13.0 晚于 3.8.0", "years_check": 1827, "minus7": 1820}
+coder ToolMessage python_repl_tool call_00_ltj35j9hbDRwYvr8AdV56286
 coder AIMessage · 结束当前步骤
 research_team → reporter
 reporter → Markdown
+report_review 程序校验通过
 report_review → 通过（第 1 次）
-critic → 需重写（第 1 次）
-critic 意见 报告主体（日期核实、1820 天计算、序数校验）与步骤证据一致，结论正确。需做以下修订：
-
-1. 引用问题（必须改）：
-   - 开头结论句「两个日期均经 PEP 发布日程与 python.org 官方文档版本索引交叉核对一致 [1-2][1-4][1-1]」中，[1-1]（PEP 719）只支持 3.13.0 日期，[1-2]（PEP 569）只支持 3.8.0 日期，笼统并列易被读成每个来源都同时支持两个日期；建议拆开表述，如「3.8.0 见 [1-2][1-4]，3.13.0 见 [1-1][1-4]」。
-   - 「已读原文」列表中的 [1-3]（docs.python.org What's New 3.13）在正文中从未被引用，属悬空来源；请在 3.13.0 日期处补引 [1-3]（证据原文含 "Python 3.13 was released on October 7, 2024."），或从列表中删除。
-   - 步骤证据中还有 python.org 下载页与 What's New 3.8 页面支持两个日期，但未分配来源 ID；若要在正文提及「下载页注明 stable re
-reporter → Markdown
-report_review → 通过（第 1 次）
-critic → 需重写（第 2 次）
-critic 意见 报告主体结论正确（2019-10-14、2024-10-07、1820 天），但需修正以下问题：
-
-1. 引用格式错误：正文中「[1-2][1-4]」「[1-1][1-4][1-3]」这类连写方括号不符合引用规范，应改为「[1-2, 1-4]」或分句各自标注。开头「依据」段中「[1-2][1-4]」与「[1-1][1-4][1-3]」需重排。
-
-2. 引用与结论不符（关键）：第三节「补充印证」称「PEP 569 记载 Python 3.8 的安全更新提供至 2024 年 10 月 7 日」并引 [1-2]，原文确为「until October 7th 2024」，可支持；但同段「该日期与 3.13.0 的发布日期相同（见 [1-1]）」——[1-1] 是 PEP 719，其中只写 3.13.0 final 为 2024-10-07，并不涉及 3.8 的 EOL，属间接推断，建议改写为「PEP 719 记载 3.13.0 final 为 2024-10-07 [1-1]，与 PEP 569 所记 3.8 EOL 日相同 [1-2]」，把两个引用分别挂在各自事实上。
-
-3. 悬空/未使用来
-reporter → Markdown
-report_review → 通过（第 1 次）
-critic → 需重写（第 3 次）
-critic 意见 报告整体结论正确（2019-10-14、2024-10-07、1820 天），数值与步骤一致，但存在以下需修正之处：
-
-1. 引用不符（重要）：报告称"文档版本索引记载 'Python 3.8.0, released on 14 October 2019' [1-4]"和"'Python 3.13.0, released on 7 October 2024' [1-4]"——[1-4] 原文确实包含这两条，引用成立。但报告称《What's New In Python 3.13》"亦载明 'Python 3.13 was released on October 7, 2024' [1-3]"——[1-3] 的证据原文（抓取内容）只到目录与 Summary 开头，并未出现该句，属于引用与原文不符/悬空。请改为引用确实含该句的来源，或删除该句及 [1-3] 引用（[1-3] 在"已读原文"中保留亦可，但正文不应据此断言）。
-
-2. 引用不符：报告称 PEP 569 记载"until October 7th 2024"并写明"As of 2024-10-07, 3.8 has reached 
+critic → 通过（第 1 次）

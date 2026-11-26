@@ -10,50 +10,54 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-26T09:21:36+08:00",
-  "duration_sec": 59.2,
+  "started_at": "2026-11-26T10:56:20+08:00",
+  "duration_sec": 48.7,
   "research_topic": "React 19 稳定版与 Vue 3.5 稳定版各自的正式发布日期，并给出各自的官方来源",
   "counts": {
-    "searches": 8,
-    "pages_read": 6,
+    "searches": 20,
+    "pages_read": 11,
     "python_calls": 0,
     "plan_reviews": 2,
-    "report_reviews": 3,
-    "critic_rounds": 3,
+    "report_reviews": 1,
+    "critic_rounds": 1,
     "gap_queries": 0,
-    "trace_lines": 82
+    "parallel_batches": 1,
+    "trace_lines": 138
   },
   "verdict": {
     "plan_review_count": 2,
     "plan_feedback": "",
-    "report_review_count": 0,
+    "report_review_count": 1,
     "report_content_ok": true,
     "report_style_ok": true,
-    "critic_round": 3,
-    "critic_passed": false,
-    "critic_feedback": "报告主体结论（React 19 = 2024-12-05，Vue 3.5 = 2024-09-03）与证据原文一致，引用 ID 均可在步骤证据中找到且原文支持对应表述。需做以下修改：\n\n1. 引用位置/措辞：结论段称“官方博客公告《Announcing Vue 3.5》可作佐证[2-2]”，但 [2-2] 原文只有 “Published on” 占位、无可见日期，不能佐证 2024-09-03。应改为“博客公告可佐证发布事实（无可见日期）”，或把佐证限定为 CHANGELOG 前后条目（3.5.0-rc.1 2024-08-29、3.5.1 2024-09-04）[2-1]。\n2. 措辞：报告称“官方博客 RSS 元数据记为 2024-09-01[2-4]”，原文确为 Sun, 01 Sep 2024 00:00:00 GMT，但该时间戳为 00:00:00，宜注明“疑为占位/日期精度存疑”，避免把 9-01 当作确定的公告日。\n3. 缺项：报告“缺项”一节只列了 React GitHub Releases 未核对，未说明 Vue 侧 GitHub Releases 同样未含 v3.5.0 历史条目（[2-3] 仅列 v3.5.45、v3.6.0-rc 系列），建议在 Vue 小节或缺项中一并说明，保持两侧核对口径对称。\n4. 建议在结论中明确一句“若以官方博客公告日计，Vue 3.5 存在 2024-09-01 的另一种官方口径”，使读者对两种口径一目了然（现有依据说明已提及，可前移到结论）。"
+    "critic_round": 1,
+    "critic_passed": true,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
       "index": 1,
-      "title": "查证 React 19 稳定版正式发布日期与官方来源",
+      "title": "查读 React 19 稳定版官方发布公告与日期",
       "type": "research",
       "depends_on": [],
       "status": "done",
-      "evidence_count": 2,
+      "evidence_count": 6,
       "value": null,
-      "summary_chars": 953
+      "summary_chars": 1441
     },
     {
       "index": 2,
-      "title": "查证 Vue 3.5 稳定版正式发布日期与官方来源",
+      "title": "查读 Vue 3.5 稳定版官方发布公告与日期",
       "type": "research",
       "depends_on": [],
       "status": "done",
-      "evidence_count": 4,
+      "evidence_count": 5,
       "value": null,
-      "summary_chars": 1276
+      "summary_chars": 2000
     }
   ],
-  "report_chars": 1866
+  "report_chars": 1415
 }

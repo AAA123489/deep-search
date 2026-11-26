@@ -10,28 +10,32 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-26T09:20:37+08:00",
-  "duration_sec": 81.9,
+  "started_at": "2026-11-26T10:55:23+08:00",
+  "duration_sec": 28.8,
   "research_topic": "PostgreSQL 15 的官方支持截止日期（EOL 日期）是哪一天？截至今天是否仍在官方支持期内？",
   "counts": {
-    "searches": 7,
-    "pages_read": 5,
-    "python_calls": 8,
+    "searches": 3,
+    "pages_read": 2,
+    "python_calls": 2,
     "plan_reviews": 1,
-    "report_reviews": 3,
-    "critic_rounds": 3,
+    "report_reviews": 1,
+    "critic_rounds": 1,
     "gap_queries": 0,
-    "trace_lines": 107
+    "parallel_batches": 0,
+    "trace_lines": 42
   },
   "verdict": {
     "plan_review_count": 1,
     "plan_feedback": "",
-    "report_review_count": 0,
+    "report_review_count": 1,
     "report_content_ok": true,
     "report_style_ok": true,
-    "critic_round": 3,
-    "critic_passed": false,
-    "critic_feedback": "报告主体结论、日期与计算均与证据一致，引用 ID 也都能在证据中找到。需做以下修订：\n\n1. 删除或改写「弱旁证」段（CVE-2025-1094）。该段称「该页并链接回版本政策页作为版本支持依据 [1-3]」——原文只写「For more information about PostgreSQL versioning, please visit the versioning page」，并未把该页作为「版本支持依据」，属对原文的过度解读；且该 CVE 修复于 2025-02，对「当前（2026-11）是否受支持」无证明力，反而可能误导。建议整段删除，或改为一句纯事实陈述（15 分支在 2025-02 有 15.11 修复版本）并明确标注不用于判断当前状态。\n\n2. 第四节「说明」中「距 EOL 已不足一年」与正文「距 EOL 约 350 天（约 11.5 个月）」矛盾（350 天 ≈ 11.5 个月，已超过一年）。请统一为「约 11.5 个月，不足一年半」或直接写「约 350 天」。\n\n3. 第四节称 endoflife.date「正文未能成功抓取（仅取得导航栏内容）」，但步骤 1 的摘要明确记录了该站 15 行数据（Released 13 Oct 2022、Ends in 1 year (11 Nov 2027)、Latest 15.20）并称与官方一致。请二选一：要么按步骤摘要补入该第三方交叉核对（注明为第三方、非官方），要么把措辞改为「抓取内容仅含导航栏，未取得可引用的版本行数据」，避免与步骤结论冲突。\n\n4. 边界表述可更精确：官方表格的 Final Release 是最后一个小版本的发布日期，EOL 严格说在该最后小版本发布之后生效。建议在「边界含义」处明确写「2027-11-11 发布最后小版本，此后进入 EOL」，并避免让读者误以为 2027-11-11 当天即已不受支持（现文已有此意，但可再收紧一句）。\n\n5. 建议在结论处补一句「若需长期支持，可考虑升级至 16/17/18（其 Final Release 分别为 2028-11-09、2029-11-08、2030-11-14，见 [1-1]）」，这些数据已在证据 1-1 中，无需补查。"
+    "critic_round": 1,
+    "critic_passed": true,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
@@ -40,32 +44,27 @@
       "type": "research",
       "depends_on": [],
       "status": "done",
-      "evidence_count": 5,
+      "evidence_count": 2,
       "value": null,
-      "summary_chars": 2654
+      "summary_chars": 1859
     },
     {
       "index": 2,
-      "title": "用 Python 计算截至今日的支持状态与剩余时间",
+      "title": "用 Python 计算截至今天的剩余/已过天数并判定是否在支持期内",
       "type": "processing",
       "depends_on": [
         0
       ],
       "status": "done",
       "evidence_count": 0,
-      "value": [
-        740311,
-        738806,
-        740661,
-        1505,
-        1855,
-        0.8113,
-        0.1887,
-        11.5,
-        0.96
-      ],
-      "summary_chars": 1042
+      "value": {
+        "days_left": 350,
+        "supported": true,
+        "weekday": "周四",
+        "check_2022_10_13": "周四"
+      },
+      "summary_chars": 664
     }
   ],
-  "report_chars": 2752
+  "report_chars": 977
 }

@@ -10,43 +10,47 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-26T09:37:40+08:00",
-  "duration_sec": 66.5,
+  "started_at": "2026-11-26T10:54:18+08:00",
+  "duration_sec": 58.1,
   "research_topic": "Ubuntu 20.04 LTS 截至今天（当前日期）的标准支持是否已结束？若已结束，目前处于哪个支持阶段（如 ESM 扩展安全维护、Legacy 支持等），并给出各阶段起止时间。",
   "counts": {
-    "searches": 5,
-    "pages_read": 5,
+    "searches": 11,
+    "pages_read": 7,
     "python_calls": 2,
     "plan_reviews": 1,
-    "report_reviews": 3,
-    "critic_rounds": 3,
+    "report_reviews": 0,
+    "critic_rounds": 0,
     "gap_queries": 0,
-    "trace_lines": 68
+    "parallel_batches": 0,
+    "trace_lines": 88
   },
   "verdict": {
     "plan_review_count": 1,
     "plan_feedback": "",
-    "report_review_count": 0,
-    "report_content_ok": true,
+    "report_review_count": 3,
+    "report_content_ok": false,
     "report_style_ok": true,
-    "critic_round": 3,
-    "critic_passed": false,
-    "critic_feedback": "整体结论正确、时间线完整，引用 ID 均可在证据中找到。需修正以下问题：\n\n1. 引用位置错误（重要）：报告开头「需注意 ESM 与 Legacy 均属 Ubuntu Pro 付费订阅内容，若不购买，ESM 结束后系统将不再获得安全更新 [1-2][1-5]」——[1-5] 原文并未说明\"不购买则无安全更新\"，该句只由 [1-2]（\"Running Ubuntu 20.04 without ESM would mean you no longer receive security updates\"）支持；且 [1-2] 原文说的是\"without ESM\"，不是\"ESM 结束后\"。建议改为「若不订阅 Ubuntu Pro 获取 ESM，系统将不再获得安全更新 [1-2]」，并删去 [1-5]。另需注意 [1-2] 称 Ubuntu Pro 对个人使用免费（最多 5 台机器），\"付费订阅\"表述宜改为\"Ubuntu Pro 订阅（个人/小规模使用免费，企业付费）[1-2]\"。\n\n2. 时间线表与正文口径不一致：表中 ESM 写「2025-06-01 起 → 2030 年 5 月」，Legacy 写「2030 年 5 月 → 2035 年 5 月」，但第二节计算用的是 2030-04-23 / 2035-04-23（endoflife.date 口径）。建议在表中同时标注两种口径（如「2030 年 5 月（endoflife.date 精确值 2030-04-23）」），或在表下注明\"表中天数按 endoflife.date 精确日期计算\"，避免读者误以为矛盾。\n\n3. 步骤摘要中「ESM 的起始时间在项目文档中记为 2025 年 6 月，共 5 年，至 2030 年 4 月（来源 1-1）」这一结论未进入报告。虽然 [1-1] 证据片段中未直接出现该句，但若确有依据，应在\"口径说明\"中补充；若无原文支撑，请勿写入。\n\n4. 缺项说明可补充一句：官方 release-cycle 页面 [1-4] 显示 20.04 的 Break/bug support 与 ESM 同为 May 2030，且 Legacy add-on 为 May 2035，与报告表格一致，可加强引用。\n\n5. 建议在结论段明确回答\"现在处于什么支持阶段\"时，同时说明\"若未订阅 Ubuntu Pro，则 20.04 已处于无安全更新的 EOL 状态\"，以覆盖不同用户情形。"
+    "critic_round": 0,
+    "critic_passed": null,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
       "index": 1,
-      "title": "检索 Ubuntu 20.04 LTS 官方生命周期与 ESM 时间线",
+      "title": "检索 Ubuntu 20.04 LTS 官方生命周期与支持阶段",
       "type": "research",
       "depends_on": [],
       "status": "done",
-      "evidence_count": 5,
+      "evidence_count": 7,
       "value": null,
-      "summary_chars": 1639
+      "summary_chars": 2446
     },
     {
       "index": 2,
-      "title": "用 Python 计算当前所处阶段与各阶段剩余/已过时长",
+      "title": "计算截至今日所处支持阶段与剩余时间",
       "type": "processing",
       "depends_on": [
         0
@@ -54,20 +58,14 @@
       "status": "done",
       "evidence_count": 0,
       "value": {
-        "days_since_std_end": 544,
-        "months_since_std_end": 17.9,
-        "days_to_esm_end": 1244,
-        "months_to_esm_end": 40.9,
-        "esm_elapsed_pct": 30.4,
-        "esm_total_days": 1788,
-        "legacy_total_days": 1826,
-        "days_since_release": 2408,
-        "years_since_release": 6.59,
-        "days_to_legacy_end": 3070,
-        "std_total_days": 1864
+        "esm_progress_pct": 30.5,
+        "esm_remaining_years": 3.41,
+        "legacy_remaining_years": 8.51,
+        "total_years": 15.1,
+        "esm_end_alt_2030_05_31_remaining": 1282
       },
-      "summary_chars": 1150
+      "summary_chars": 1164
     }
   ],
-  "report_chars": 2291
+  "report_chars": 2359
 }

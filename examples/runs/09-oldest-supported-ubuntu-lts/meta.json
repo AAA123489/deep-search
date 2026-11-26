@@ -2,7 +2,7 @@
   "id": "09-oldest-supported-ubuntu-lts",
   "category": "多跳计算",
   "question": "截至今天，仍在标准支持期内的最老 Ubuntu LTS 版本是哪一个？它的标准支持结束日期是什么？",
-  "expected": "Ubuntu 22.04 LTS，标准支持到 2027-04",
+  "expected": "Ubuntu 22.04 LTS，标准支持至 2027 年中（官方 May/June 2027）",
   "checks": [
     "先列出各 LTS 的支持状态",
     "选出最老的在支持版本",
@@ -10,28 +10,32 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-26T09:39:56+08:00",
-  "duration_sec": 58.3,
+  "started_at": "2026-11-26T10:59:00+08:00",
+  "duration_sec": 33.7,
   "research_topic": "截至今天（当前日期），仍在标准支持期内的最老 Ubuntu LTS 版本是哪一个？该版本的标准支持结束日期是什么？",
   "counts": {
-    "searches": 2,
+    "searches": 6,
     "pages_read": 3,
-    "python_calls": 2,
+    "python_calls": 3,
     "plan_reviews": 1,
-    "report_reviews": 3,
-    "critic_rounds": 3,
+    "report_reviews": 1,
+    "critic_rounds": 1,
     "gap_queries": 0,
-    "trace_lines": 48
+    "parallel_batches": 0,
+    "trace_lines": 59
   },
   "verdict": {
     "plan_review_count": 1,
     "plan_feedback": "",
-    "report_review_count": 0,
+    "report_review_count": 1,
     "report_content_ok": true,
     "report_style_ok": true,
-    "critic_round": 3,
-    "critic_passed": false,
-    "critic_feedback": "结论（22.04 LTS，标准支持至 2027 年 6 月）与证据一致，主体可用。需修正以下问题：\n\n1. 引用与原文不符（重要）：\n   - 报告称“22.04 在发布列表中写作 Jun 2027[1-1]”，但 [1-1] 原文中 22.04 各条目的 End of Standard Support 均为“Jun 2027”，而 [1-3] release-cycle 页面为“May 2027”——这一点报告表述正确，但表格中 22.04 行把“2027-06-01”标为来源 1-1、1-2、1-3 三处共同支持，实际 2027-06-01 仅来自 [1-2]（endoflife.date），[1-1]/[1-3] 只到月份。请把精确日期单独标注为 [1-2]。\n   - 表格中 24.04 行“2029-05-31（官方：May 2029 / Jun 2029）”标为 1-1、1-2、1-3：其中“Jun 2029”来自 [1-1]，“May 2029”来自 [1-3]，2029-05-31 来自 [1-2]，表述可保留但需明确对应关系。\n   - 表格中 26.04 行“2031-05-29”标为三处一致，实际 2031-05-29 仅来自 [1-2]；[1-1] 与 [1-3] 均为“May 2031”。请改为“2031-05-29[1-2]（官方：May 2031[1-1][1-3]）”。\n   - 表格中 18.04 行“2023-05/06”标为 1-1、1-2、1-3：原文为 [1-1]“Jun 2023”、[1-3]“May 2023”、[1-2]“31 May 2023”，请按此对应，不要笼统标注。\n   - 表格中 14.04、16.04 行“2019-04”“2021-04”标为 1-2、1-3：原文 [1-2] 为 2019-04-02、2021-04-02，[1-3] 为 Apr 2019、Apr 2021，可保留但建议写明精确日来自 [1-2]。\n\n2. 口径说明中的 ESM 日期与证据不符：\n   - 报告写“16.04 ESM 至 2026 年 5 月”，但 [1-2] 原文为“Ended 6 months ago (02 Apr 2026)”，[1-3] 为“May 2026”。请改为“16.04 ESM 至 2026 年 4 月（endoflife.date 为 2026-04-02；release-cycle 页面为 May 2026）”，并注明截至 2026-11-26 该 ESM 已结束。\n   - 报告写“18.04 ESM 至 2028 年 4 月”，[1-2] 为 2028-04-26、[1-3] 为 May 2028，请补注差异。\n   - 因此“若计入 ESM，最老版本会变为 16.04 或 18.04”这一表述需修正：16.04 的 ESM 已于 2026 年 4 月结束，截至今天仍在 ESM 覆盖内的最老 LTS 应为 18.04（ESM 至 2028 年 4 月/5 月）。请据此改写该段结论。\n\n3. 剩余时间计算：\n   - “若按官方 May 2027 口径，剩余约 156–186 天”与步骤摘要中的“155–186 天”不一致，请统一（按 2026-11-26 至 2027-05-01 为 156 天、至 2027-05-31 为 186 天，建议采用 156–186 并说明区间含义）。\n\n4. 建议在结论中明确“标准支持”定义（Main 仓库 5 年，不含 ESM），并说明 22.04 的精确结束日 Canonical 官方仅给到月份，2027-06-01 为 endoflife.date 的推算值，避免读者误认为官方精确日期。"
+    "critic_round": 1,
+    "critic_passed": true,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
@@ -42,11 +46,11 @@
       "status": "done",
       "evidence_count": 3,
       "value": null,
-      "summary_chars": 1563
+      "summary_chars": 1428
     },
     {
       "index": 2,
-      "title": "计算仍在标准支持期内的最老 LTS 版本",
+      "title": "计算并确认最老仍在标准支持期内的 LTS 版本",
       "type": "processing",
       "depends_on": [
         0
@@ -56,12 +60,11 @@
       "value": [
         -544,
         187,
-        917,
-        1645,
-        6.1
+        186,
+        918
       ],
-      "summary_chars": 652
+      "summary_chars": 765
     }
   ],
-  "report_chars": 1909
+  "report_chars": 1134
 }

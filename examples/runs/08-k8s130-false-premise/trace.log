@@ -1,112 +1,143 @@
-coordinator → 确认 Kubernetes 1.30 的具体发布时间（是否为 2025 年发布）
-计划 检索 Kubernetes 1.30 官方发布公告与发布时间线 [research] → 整理并计算版本发布时间与 2025 年的关系 [processing]←[0]
+coordinator → 确认 Kubernetes 1.30 的具体发布时间（含是否于 2025 年发布）
+计划 检索 Kubernetes 1.30 官方发布公告与发布时间 [research] → 核对 1.30 补丁版本时间线以佐证首发时间 [research]
 plan_review → 通过（第 1 次）
-research_team → 检索 Kubernetes 1.30 官方发布公告与发布时间线
-researcher HumanMessage · 检索 Kubernetes 1.30 官方发布公告与发布时间线
-researcher AIMessage.tool_calls web_search call_00_zcgbqmXjDA1VCMuJ3ZHV7568
-researcher AIMessage.tool_calls web_search call_01_wEegUVRw1aPTIiicZiqH3797
+research_team → 并行 2 项
+parallel_research → 并行 2 项
+parallel_research 开始 · 检索 Kubernetes 1.30 官方发布公告与发布时间
+researcher HumanMessage · 检索 Kubernetes 1.30 官方发布公告与发布时间
+parallel_research 开始 · 核对 1.30 补丁版本时间线以佐证首发时间
+researcher HumanMessage · 核对 1.30 补丁版本时间线以佐证首发时间
+researcher AIMessage.tool_calls web_search call_00_2fuw6qV7SnXye6bfO9AS3198
+researcher AIMessage.tool_calls web_search call_01_dGmblHFZF3mjG8wYpP2p9432
 web_search Kubernetes v1.30 release announcement kubernetes.io blog
-web_search kubernetes/kubernetes v1.30.0 release date GitHub
-researcher ToolMessage web_search call_00_zcgbqmXjDA1VCMuJ3ZHV7568
-researcher ToolMessage web_search call_01_wEegUVRw1aPTIiicZiqH3797
-researcher AIMessage.tool_calls read_page call_00_hDP72tjvQKnWNxAc88om9705
-researcher AIMessage.tool_calls read_page call_01_NzXJNF5hltJbnXokId7x9066
+web_search kubernetes/kubernetes v1.30.0 release GitHub
+researcher AIMessage.tool_calls web_search call_00_Dl3fqf9rAgWUOIfdudep2444
+researcher AIMessage.tool_calls web_search call_01_GEDyJGQ3gVHkMv6z6L8C4765
+web_search Kubernetes 1.30 release date April 2024 announcement
+web_search Kubernetes 1.30 patch releases v1.30.1 v1.30.14 release dates
+researcher ToolMessage web_search call_00_2fuw6qV7SnXye6bfO9AS3198
+researcher ToolMessage web_search call_01_dGmblHFZF3mjG8wYpP2p9432
+researcher ToolMessage web_search call_00_Dl3fqf9rAgWUOIfdudep2444
+researcher ToolMessage web_search call_01_GEDyJGQ3gVHkMv6z6L8C4765
+researcher AIMessage.tool_calls read_page call_00_sj8GwZlbxZ8b9Eou0xKP2704
+researcher AIMessage.tool_calls read_page call_01_6JXEfLDvDWXolF9DCvpx6753
 read_page https://kubernetes.io/blog/2024/04/17/kubernetes-v1-30-release
 read_page https://github.com/kubernetes/sig-release/blob/master/releases/release-1.30/README.md
+researcher AIMessage.tool_calls read_page call_00_pYkiFG7ATSgphUEISLWh4459
+researcher AIMessage.tool_calls read_page call_01_t2KdyEILMroUHdC0Q21r0136
+read_page https://kubernetes.io/blog/2024/04/17/kubernetes-v1-30-release
+read_page https://kubernetes.io/releases/patch-releases/
 read_page ← 1-1
 read_page ← 1-2
-researcher ToolMessage read_page call_00_hDP72tjvQKnWNxAc88om9705
-researcher ToolMessage read_page call_01_NzXJNF5hltJbnXokId7x9066
-researcher AIMessage.tool_calls read_page call_00_10tYccLUWeVa23Cjms6j5200
-researcher AIMessage.tool_calls read_page call_01_QifRviNgRq9BQm6nno1D3355
+researcher ToolMessage read_page call_00_sj8GwZlbxZ8b9Eou0xKP2704
+researcher ToolMessage read_page call_01_6JXEfLDvDWXolF9DCvpx6753
+read_page ← 2-1
+researcher ToolMessage read_page call_00_pYkiFG7ATSgphUEISLWh4459
+researcher ToolMessage read_page call_01_t2KdyEILMroUHdC0Q21r0136
+researcher AIMessage.tool_calls read_page call_00_u4p6d6XoHe1O5nbc6TV88573
+researcher AIMessage.tool_calls web_search call_01_NHILh8kqBbtA2pgYoYEF6865
 read_page https://github.com/kubernetes/kubernetes/releases/tag/v1.30.0
-read_page https://kubernetes.io/releases/patch-releases/
-researcher ToolMessage read_page call_00_10tYccLUWeVa23Cjms6j5200
-researcher ToolMessage read_page call_01_QifRviNgRq9BQm6nno1D3355
-researcher AIMessage.tool_calls web_search call_00_Cq4JwbDfznsh4idlqv2b6463
-researcher AIMessage.tool_calls web_search call_01_pGhky1Fgy7KNXdPuvsXq8136
-web_search kubernetes/kubernetes releases tag v1.30.0 "Apr 17, 2024"
-web_search kubernetes.io releases patch-releases 1.30.0 2024-04-17
-researcher ToolMessage web_search call_00_Cq4JwbDfznsh4idlqv2b6463
-researcher ToolMessage web_search call_01_pGhky1Fgy7KNXdPuvsXq8136
-researcher AIMessage.tool_calls read_page call_00_U7IcFOdQ1WOoPMMioEwE1314
-researcher AIMessage.tool_calls read_page call_01_LvmEWLJpJ3a2Tq8XgvIC0596
+web_search kubernetes.io releases page "1.30" release history patch releases
+researcher AIMessage.tool_calls web_search call_00_GIgIgTpABaKp07MnJmOb3239
+researcher AIMessage.tool_calls web_search call_01_rutMA7njo4O9LzanvFUq3245
+web_search kubernetes.io releases patch-releases 1.30 maintenance mode end of life 2025-07-15
+web_search "v1.30.1" Kubernetes patch release 2024-05-22 CHANGELOG
+researcher ToolMessage read_page call_00_u4p6d6XoHe1O5nbc6TV88573
+researcher ToolMessage web_search call_01_NHILh8kqBbtA2pgYoYEF6865
+researcher ToolMessage web_search call_00_GIgIgTpABaKp07MnJmOb3239
+researcher ToolMessage web_search call_01_rutMA7njo4O9LzanvFUq3245
+researcher AIMessage.tool_calls read_page call_00_5N1UPkZ6tDVUTpC0vj8U7316
 read_page https://kubernetes.io/releases/1.30
-read_page https://groups.google.com/a/kubernetes.io/g/dev/c/mfg6iwEY2lc
 read_page ← 1-3
+researcher ToolMessage read_page call_00_5N1UPkZ6tDVUTpC0vj8U7316
+researcher AIMessage.tool_calls read_page call_00_4U3XwHXn9Jy1wImLqzdn0802
+researcher AIMessage.tool_calls read_page call_01_0Eo7BR4XDg8fu7teyNqr8146
+read_page https://kubernetes.io/releases/1.30
+read_page ← 2-2
+read_page https://kubernetes.io/releases/patch-releases
+read_page ← 2-3
+researcher ToolMessage read_page call_00_4U3XwHXn9Jy1wImLqzdn0802
+researcher ToolMessage read_page call_01_0Eo7BR4XDg8fu7teyNqr8146
+researcher AIMessage.tool_calls web_search call_00_4Sz2exKI5h6yrzuX0vHk7791
+researcher AIMessage.tool_calls web_search call_01_goDbiT39RPMmunPrNXoO8219
+web_search "v1.30.0" kubernetes release notes CHANGELOG "2024-04-17"
+web_search github.com/kubernetes/kubernetes/releases/tag/v1.30.0
+researcher AIMessage.tool_calls web_search call_00_gfZRH9a1Xap9I9WiQR5t7370
+researcher AIMessage.tool_calls web_search call_01_aIzvwMIPqKDBEJ5sp6Ti8939
+web_search github kubernetes CHANGELOG-1.30.md v1.30.14 v1.30.13 release dates
+web_search kubernetes-announce "1.30.14" released June 2025
+researcher ToolMessage web_search call_00_4Sz2exKI5h6yrzuX0vHk7791
+researcher ToolMessage web_search call_01_goDbiT39RPMmunPrNXoO8219
+researcher ToolMessage web_search call_00_gfZRH9a1Xap9I9WiQR5t7370
+researcher ToolMessage web_search call_01_aIzvwMIPqKDBEJ5sp6Ti8939
+researcher AIMessage.tool_calls read_page call_00_p5kIkmZu5c6uidXj8VPW5971
+researcher AIMessage.tool_calls web_search call_01_D2OCjKzhxw3AaMZNDWEB6053
+read_page https://github.com/kubernetes/kubernetes/releases
+web_search kubernetes CHANGELOG-1.30.md "v1.30.0" release date April 2024
 read_page ← 1-4
-researcher ToolMessage read_page call_00_U7IcFOdQ1WOoPMMioEwE1314
-researcher ToolMessage read_page call_01_LvmEWLJpJ3a2Tq8XgvIC0596
-researcher AIMessage.tool_calls web_search call_00_BNZPnuC65hVwN2rARReo5617
-researcher AIMessage.tool_calls web_search call_01_84x6s8LZBkdf8qOfu71x0157
-web_search kubernetes.io releases release history "1.30" "2024-04-17"
-web_search "v1.30.0" kubernetes github tag "17 Apr 2024" release notes CHANGELOG
-researcher ToolMessage web_search call_00_BNZPnuC65hVwN2rARReo5617
-researcher ToolMessage web_search call_01_84x6s8LZBkdf8qOfu71x0157
-researcher AIMessage.tool_calls read_page call_00_qMIhUuhP6Y59DDnqFhc37765
-researcher AIMessage.tool_calls read_page call_01_eEpwChkd0OOVBsShcGab1145
-read_page https://kubernetes.io/releases/
-read_page https://www.versio.io/en/product-release-end-of-life-eol-linux-foundation-kubernetes.html
-read_page ← 1-5
-read_page ← 1-6
-researcher ToolMessage read_page call_00_qMIhUuhP6Y59DDnqFhc37765
-researcher ToolMessage read_page call_01_eEpwChkd0OOVBsShcGab1145
-researcher AIMessage.tool_calls web_search call_00_RLhKNlVrZ9gLUGEJDOO52041
-web_search github kubernetes kubernetes "v1.30.0" tag commit date April 17 2024 release page
-researcher ToolMessage web_search call_00_RLhKNlVrZ9gLUGEJDOO52041
+researcher AIMessage.tool_calls read_page call_00_WwiMkunK9wdZUfZK3FQc8791
+read_page https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.30.md
+researcher ToolMessage read_page call_00_WwiMkunK9wdZUfZK3FQc8791
+researcher ToolMessage read_page call_00_p5kIkmZu5c6uidXj8VPW5971
+researcher ToolMessage web_search call_01_D2OCjKzhxw3AaMZNDWEB6053
+researcher AIMessage.tool_calls web_search call_00_IVCX1U6unSd5NXqc1W1C8295
+researcher AIMessage.tool_calls web_search call_01_mxoWIvABMhNoBTQCNoV03504
+web_search "CHANGELOG-1.30.md" kubernetes v1.30.14 "2025-06"
+web_search kubernetes 1.30.14 release date June 2025 final patch release 1.30
+researcher AIMessage.tool_calls read_page call_00_Js1WQqJTzDb8Rr7SUg8y3477
+read_page https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.30.md
+researcher ToolMessage read_page call_00_Js1WQqJTzDb8Rr7SUg8y3477
+researcher AIMessage.tool_calls web_search call_00_All6BabYonnifilngHDs7088
+web_search "CHANGELOG-1.30.md" kubernetes github v1.30.0
+researcher ToolMessage web_search call_00_IVCX1U6unSd5NXqc1W1C8295
+researcher ToolMessage web_search call_01_mxoWIvABMhNoBTQCNoV03504
+researcher ToolMessage web_search call_00_All6BabYonnifilngHDs7088
+researcher AIMessage.tool_calls web_search call_00_9UiKzrhJOtak3PTsfHLK5059
+researcher AIMessage.tool_calls web_search call_01_hOg6AB1zYousWZhB24Xn9922
+web_search github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.30.md
+web_search "v1.30.14" kubernetes release "June 2025" OR "2025-06-17" patch
+researcher AIMessage.tool_calls read_page call_00_eDvyxHtnslh0ooOe37Io7460
+researcher AIMessage.tool_calls web_search call_01_DV4DVgUO16nVcSns6eAF7379
+read_page https://github.com/kubernetes/kubernetes/releases/tag/v1.30.0
+web_search kubernetes-announce "Kubernetes v1.30.0 is live" April 2024
+researcher ToolMessage read_page call_00_eDvyxHtnslh0ooOe37Io7460
+researcher ToolMessage web_search call_01_DV4DVgUO16nVcSns6eAF7379
+researcher ToolMessage web_search call_00_9UiKzrhJOtak3PTsfHLK5059
+researcher ToolMessage web_search call_01_hOg6AB1zYousWZhB24Xn9922
+researcher AIMessage.tool_calls web_search call_00_imRr5PCis6DGgDVH5N3l3138
+web_search "kubernetes/kubernetes" "v1.30.0" release tag "Apr 17, 2024"
+researcher AIMessage.tool_calls read_page call_00_FfLyotNofrwFStQSQVQF8626
+researcher AIMessage.tool_calls read_page call_01_z3i67aDC3uaoDQPT1X9U7259
+read_page https://github.com/kubernetes/kubernetes/commits/master/CHANGELOG/CHANGELOG-1.30.md
+read_page https://www.gitclear.com/open_repos/kubernetes/kubernetes/release/v1.30.1
+researcher ToolMessage web_search call_00_imRr5PCis6DGgDVH5N3l3138
+read_page ← 2-4
+read_page ← 2-5
+researcher ToolMessage read_page call_00_FfLyotNofrwFStQSQVQF8626
+researcher ToolMessage read_page call_01_z3i67aDC3uaoDQPT1X9U7259
+researcher AIMessage.tool_calls web_search call_00_nsf0pBbKQ7ddc5iwA1Fo4333
+researcher AIMessage.tool_calls web_search call_01_j4dU7FLaGodu4E5Dd2xo0073
+web_search kubernetes 1.30 maintenance mode 2025-05-28 "1.30" entered maintenance mode
+web_search "v1.30.0" released "April 17, 2024" kubernetes-announce
+researcher ToolMessage web_search call_00_nsf0pBbKQ7ddc5iwA1Fo4333
+researcher ToolMessage web_search call_01_j4dU7FLaGodu4E5Dd2xo0073
+researcher AIMessage.tool_calls web_search call_00_0HCdCUstopHWxjJrcls18077
+researcher AIMessage.tool_calls web_search call_01_2HTCgs6tU3S9CgWq2t8e5754
+web_search kubernetes v1.30.1 released May 22 2024 patch release announcement
+web_search kubernetes 1.30 "maintenance mode" "2025-05-28" OR "May 28, 2025"
 researcher AIMessage · 结束当前步骤
-research_team → 整理并计算版本发布时间与 2025 年的关系
-coder HumanMessage · 整理并计算版本发布时间与 2025 年的关系
-coder AIMessage.tool_calls python_repl_tool call_00_K6bTEW76YHJi3kVaRnSP2887
-python_repl_tool 
-d_130 = date_diff(2024,4,17,2025,1,1)
-d_129 = date_diff(2023,12,13,2024,4,17)
-d_131 = date_diff(2024,4,17,2024,8,13)
-d_132 = date_diff(2024,8,13,2024,12,11)
-d_133 = date_diff(2024,12,11,2025,4,23)
-d_eol = date_diff(2024,4,17,2025,7,15)
-d_today = date_diff(2024,4,17,2026,11,26)
-result = {
- "days_130_to_2025_01_01": d_130,
- "months_approx": round(d_130/30.44,2),
- "days_129_to_130": d_129,
- "days_130_to_131": d_131,
- "days_131_to_132": d_132,
- "days_132_to_133": d_133,
- "days_130_to_EOL": d_eol,
- "days_130_to_today": d_today,
- "years_130_to_today": round(d_today/365.25,2),
- "in_2025": False,
-}
-
-python_repl_tool ← {"days_130_to_2025_01_01": 259, "months_approx": 8.51, "days_129_to_130": 126, "days_130_to_131": 118, "days_131_to_132": 120, "days_132_to_133": 133, "days_130_to_EOL": 454, "days_130_to_today": 953, "years_130_to_today": 2.61, "in_2025": false}
-coder ToolMessage python_repl_tool call_00_K6bTEW76YHJi3kVaRnSP2887
-coder AIMessage · 结束当前步骤
+researcher ToolMessage web_search call_00_0HCdCUstopHWxjJrcls18077
+researcher ToolMessage web_search call_01_2HTCgs6tU3S9CgWq2t8e5754
+researcher AIMessage.tool_calls read_page call_00_pNG3NsP50McQHOKjxASv1637
+read_page https://v1-32.docs.kubernetes.io/releases/patch-releases
+read_page ← 2-6
+researcher ToolMessage read_page call_00_pNG3NsP50McQHOKjxASv1637
+researcher AIMessage.tool_calls web_search call_00_ESw3QCtRTmu0OAUxjRNM5619
+web_search "v1.30.1" kubernetes "May 22, 2024" OR "May 15, 2024" release announcement patch
+researcher ToolMessage web_search call_00_ESw3QCtRTmu0OAUxjRNM5619
+researcher AIMessage · 结束当前步骤
 research_team → reporter
 reporter → Markdown
+report_review 程序校验通过
 report_review → 通过（第 1 次）
-critic → 需重写（第 1 次）
-critic 意见 整体结论正确、证据充分，但有几处引用与措辞需要修正：
-
-1. 引用 ID 格式错误：开头结论句写作「[1-2][1-1][1-6]」，其中「[1-2]」不是有效来源 ID（有效 ID 为 1-1 至 1-6）。请改为「[1-1][1-2][1-6]」。
-
-2. 引用与原文不符（1-2）：报告称官方博客「正文写明该发布周期"ran for 14 weeks (January 8 to April 17)"」，但证据 1-2 的原文中并未出现该句（该表述来自步骤摘要，原文摘录里没有）。请删除该直接引语，改为「博客 URL 路径为 /blog/2024/04/17/…，且文章为 v1.30 发布公告 [1-2]」；14 周周期（2024-01-08 至 2024-04-17）请只引 [1-1]（sig-release 日程原文确有 "Monday 8th January 2024: Week 1 — Release cycle begins" 与 "Wednesday 17th April 2024: Week 15 — Kubernetes v1.30.0 released"）。相应地，"
-reporter → Markdown
-report_review → 通过（第 1 次）
-critic → 需重写（第 2 次）
-critic 意见 整体结论正确、三方来源一致，只需小幅修订：
-
-1. 引用位置问题：报告开头称"官方博客发布公告的 URL 路径为 /blog/2024/04/17/kubernetes-v1-30-release，且文章为 v1.30 发布公告 [1-2]"，但 [1-2] 的原文正文并未出现"2024-04-17"这一日期（只有 URL 路径含日期，且正文提到"January 8 to April 17"未标年份）。建议改为明确表述"URL 路径含 2024/04/17，正文写明发布周期为 January 8 to April 17（14 周）"，避免让读者以为正文直接给出完整日期。
-
-2. 报告第一节"邮件列表"条目引用 [1-4]，但 [1-4] 原文只渲染出标题与署名，未渲染出日期；报告未说明日期是从回复时间戳间接推断的。建议在该句补充"（页面正文未渲染日期，日期由回复时间戳 Apr 17, 2024 间接印证）"，与步骤摘要保持一致。
-
-3. 报告第一节称"据此，1.30 的发布周期为 2024-01-08 至 2024-04-17，共 14 周 [1-1]"。14 周这一数字在 [1-1]
-reporter → Markdown
-report_review 内容意见 1. 第四节「来源局限说明」引用了 GitClear 镜像数据（v1.30.0 Released April 17, 2024）作为交叉印证，但该数据在步骤结果中标注为「搜索结果摘要（未读原文）」，没有对应证据 ID，正文也未给出 [来源ID]，违反「正文引用只使用 [来源ID] 形式」且引入了无证据支撑的结论。应删除该处引用，或改为仅说明 GitHub release 页面未读取、结论由 [1-1][1-2][1-6] 三方印证。2. 第三节表格中 1.34（2025-08-27）、1.35（2025-12-17）两行数据来自 [1-6]，但表格整体只在表后统一标注 [1-6]，建议在表内或表题处明确标注来源，避免读者误认为这些日期来自步骤计算。3. 第一节末尾「据此，1.30 的发布周期为 2024-01-08 至 2024-04-17，共 14 周」处引用 [1-1][1-2] 位置正确，但同段前文已重复陈述该周期，建议合并去重。4. 开头结论段「量化上，该日期比 2025-01-01 早 259 天（约 8.51 个月）」与步骤 value 一致，但未标注该计算为本文推算（无外
-report_review → 内容需改写（第 1 次）
-reporter → Markdown
-report_review → 通过（第 2 次）
-critic → 需重写（第 3 次）
-critic 意见 整体结论正确、证据充分，但有几处引用与措辞需要修正：
-
-1. 引用不符（重要）：报告第一节“官方博客发布公告”一段，把“the v1.30 release cycle, which ran for 14 weeks (January 8 to April 17)”和“45 项增强（17 Stable/18 Beta/10 Alpha）”都标为 [1-2]，但证据 1-2 的原文只包含“45 enhancements…17 Stable, 18 Beta, 10 Alpha”，并未出现“14 weeks (January 8 to April 17)”这句话。该 14 周周期表述实际来自 sig-release 日程 [1-1]（Monday 8th January 2024 Week 1 起、Wednesday 17th April 2024 Week 15 发布）。请把“14 周（January 8 to April 17）”的引用改为 [1-1]，或删去该直接引语；开头结论段“正文写明该发布周期为 January 8 to April 17、共 14 周 [1-2]”同样需改为 [
+critic → 通过（第 1 次）

@@ -16,8 +16,15 @@ __pycache__/
 # 批量运行的控制台日志（逐题 trace 在 examples/runs/ 下）
 examples/run*.log
 
+# 评测输出
+eval_results.json
+*.eval.json
+
 # 编辑器 / 系统
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Trae IDE 内部产物
+.trae-html-share-packages/

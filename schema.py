@@ -42,13 +42,23 @@ class ReportReview(BaseModel):  # report_review 节点的结构化输出：内�
     content_feedback: str = Field(description="内容未通过时的修改意见，否则为空字符串。")
 
 
+class CritiqueIssue(BaseModel):  # critic 的阻塞项：必须能锚定到报告、证据或用户原话
+    kind: Literal["contradiction", "dangling_citation", "missing_required"] = Field(
+        description="阻塞类型：contradiction 数值/日期冲突；dangling_citation 引用不存在；missing_required 用户明确要求未回答。")
+    detail: str = Field(description="一句话说明问题。")
+    requirement_quote: str = Field(default="", description="missing_required 时，用户原问题中提出该要求的原句（逐字复制）。")
+    report_quote: str = Field(default="", description="contradiction 时，报告中出问题的原句（逐字复制）。")
+    evidence_id: str = Field(default="", description="contradiction / dangling_citation 涉及的证据 ID，如 1-2。")
+    evidence_quote: str = Field(default="", description="contradiction 时，证据原文中与该句冲突的原句（逐字复制）。")
+
+
 class Critique(BaseModel):
-    passed: bool = Field(description="报告是否通过缺项、矛盾和引用检查。")
-    feedback: str = Field(description="无需补查时给 reporter 的修改意见；通过时为空字符串。")
-    missing: list[str] = Field(default_factory=list, description="缺失的子问题或结论。")
-    contradictions: list[str] = Field(default_factory=list, description="步骤、证据或报告之间的数值、日期、结论冲突。")
-    citation_issues: list[str] = Field(default_factory=list, description="引用 ID 不存在、悬空或与结论不符的问题。")
-    research_queries: list[str] = Field(default_factory=list, description="需要补查的自包含搜索查询；无需补查时为空列表。")
+    blocking: list[CritiqueIssue] = Field(
+        default_factory=list, description="会让答案变错的阻塞项；空列表表示通过。")
+    suggestions: list[str] = Field(
+        default_factory=list, description="措辞、格式、引用位置、补充来源等非阻塞建议。")
+    research_queries: list[str] = Field(
+        default_factory=list, description="需要补查的自包含搜索查询；无需补查时为空列表。")
 
 
 class Step(PlanItem):  # 执行版步骤：在草稿项基础上增加执行结果
@@ -77,6 +87,7 @@ class State(TypedDict):  # LangGraph 全局状态：各节点读写的共享字�
     plan_review_count: NotRequired[int]  # 可选：规划审核已执行次数，达到 MAX_REVIEWS 强制放行
     report_feedback: NotRequired[str]  # 可选：报告风格审核意见，reporter 据此重写
     report_review_count: NotRequired[int]  # 可选：报告审核已执行次数，达到 MAX_REVIEWS 强制结束
+    replan_count: NotRequired[int]  # 可选：报告内容触发整条重规划的累计次数，达到 MAX_REPLANS 后改为改写报告
     report_style_ok: NotRequired[bool]  # 可选：报告风格是否通过
     report_content_ok: NotRequired[bool]  # 可选：报告内容是否通过
     report_content_issue: NotRequired[str]
@@ -85,3 +96,7 @@ class State(TypedDict):  # LangGraph 全局状态：各节点读写的共享字�
     critic_passed: NotRequired[bool]
     critic_feedback: NotRequired[str]
     critique_queries: NotRequired[list[str]]
+    critic_seen: NotRequired[dict[str, int]]  # 已提过的问题指纹 → 次数，用于去重与收敛
+    critic_raised: NotRequired[list[str]]  # 最近几轮提出过的原始问题文本，供 critic 避免换措辞重复
+    critic_unresolved: NotRequired[list[str]]  # 重复出现但仍未修正的问题；通过时记录，不再阻塞
+    critic_downgraded: NotRequired[list[str]]  # 程序无法锚定到原文、已降级为建议的意见

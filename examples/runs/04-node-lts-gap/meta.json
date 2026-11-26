@@ -10,18 +10,19 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-26T09:19:15+08:00",
-  "duration_sec": 31.9,
+  "started_at": "2026-11-26T10:54:54+08:00",
+  "duration_sec": 36.2,
   "research_topic": "核实 Node.js 18 与 Node.js 22 各自进入 LTS 的起始日期，并计算两者相差的天数",
   "counts": {
-    "searches": 7,
-    "pages_read": 4,
+    "searches": 6,
+    "pages_read": 3,
     "python_calls": 1,
     "plan_reviews": 1,
     "report_reviews": 1,
     "critic_rounds": 1,
     "gap_queries": 0,
-    "trace_lines": 60
+    "parallel_batches": 0,
+    "trace_lines": 54
   },
   "verdict": {
     "plan_review_count": 1,
@@ -31,7 +32,10 @@
     "report_style_ok": true,
     "critic_round": 1,
     "critic_passed": true,
-    "critic_feedback": ""
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
@@ -40,13 +44,13 @@
       "type": "research",
       "depends_on": [],
       "status": "done",
-      "evidence_count": 4,
+      "evidence_count": 3,
       "value": null,
-      "summary_chars": 1779
+      "summary_chars": 1728
     },
     {
       "index": 2,
-      "title": "计算两个 LTS 起始日期相差的天数",
+      "title": "计算两个 LTS 起始日期相差天数",
       "type": "processing",
       "depends_on": [
         0
@@ -56,10 +60,12 @@
       "value": {
         "node18_lts": "2022-10-25",
         "node22_lts": "2024-10-29",
-        "diff_days": 735
+        "diff_days": 735,
+        "abs_days": 735,
+        "direction": "Node.js 22 的 LTS 起始日期晚于 Node.js 18"
       },
-      "summary_chars": 944
+      "summary_chars": 621
     }
   ],
-  "report_chars": 1075
+  "report_chars": 1140
 }

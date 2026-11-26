@@ -1,32 +1,29 @@
-# React 19 与 Vue 3.5 稳定版正式发布日期及官方来源
+# React 19 与 Vue 3.5 稳定版正式发布日期
 
-**结论：** React 19 稳定版（v19.0.0）于 **2024-12-05** 发布，官方来源为 React 官方博客文章《React v19》[1-1]；Vue 3.5 稳定版（v3.5.0）于 **2024-09-03** 发布，官方来源为 Vue 官方 CHANGELOG 中的 `# 3.5.0 (2024-09-03)` 条目[2-1]，官方博客公告《Announcing Vue 3.5》可作佐证[2-2]。
-
-**依据说明：** React 侧日期由官方博客原文直接确认（署名日期 December 05, 2024，正文称 v19 已在 npm 可用）[1-1]。Vue 侧存在两种官方口径：官方博客 RSS 元数据记为 2024-09-01[2-4]，而官方 CHANGELOG 的稳定版条目为 2024-09-03[2-1]。由于问题问的是“稳定版发布”，CHANGELOG 中 `# 3.5.0 (2024-09-03)` 直接对应稳定版标签，故采用 2024-09-03。
+**结论：** React 19 稳定版（19.0.0）于 2024 年 12 月 5 日正式发布，官方来源为 react.dev 博客的发布公告 [1-1]；Vue 3.5 稳定版（3.5.0，代号 “Tengen Toppa Gurren Lagann”）于 2024 年 9 月 3 日正式发布，官方来源为 vuejs/core 仓库的 CHANGELOG 与 Vue 官方博客公告 [2-5][2-1]。
 
 ## React 19 稳定版
 
-- **发布日期：** 2024-12-05（v19.0.0）。
-- **官方来源：** React 官方博客文章《React v19》，署明 “December 05, 2024 by The React Team”，正文首句为 “React v19 is now available on npm!”[1-1]。
-- **交叉核对情况：** 本次读取的 React 官方 GitHub Releases 列表页仅展示近期版本（最新为 19.3.1，2026-10-14），未见 v19.0.0 条目，因此无法从该页面直接核对 v19.0.0 的发布日期[1-2]。React 19 的日期仅由官方博客原文确认[1-1]。
+React 官方博客文章《React v19》署明日期为 December 05, 2024，正文首句为 “React v19 is now available on npm!”，即稳定版 19.0.0 的正式发布日 [1-1]。该日期与 endoflife.date 记录的 19 系列 Released 日期（05 Dec 2024）一致 [1-2]。
+
+预发布版本日期明显早于稳定版，例如 19.0.0-rc.1 为 2024-11-14，因此所取日期对应稳定版而非 RC/alpha [1-4]。
 
 ## Vue 3.5 稳定版
 
-- **发布日期：** 2024-09-03（v3.5.0，代号 “Tengen Toppa Gurren Lagann”）。
-- **官方来源一（采用依据）：** Vue 官方 CHANGELOG 中稳定版条目 `# 3.5.0 (2024-09-03)`，其前一条为 `3.5.0-rc.1 (2024-08-29)`，后一条为 `3.5.1 (2024-09-04)`[2-1]。
-- **官方来源二（佐证）：** Vue 官方博客文章《Announcing Vue 3.5》（作者 Evan You），正文称 “Today we are excited to announce the release of Vue 3.5 …”[2-2]。
-- **日期口径说明：** 博客文章页面本身未渲染出可见的发布日期，其 RSS 元数据中该条目的时间为 2024-09-01[2-4]，这是博客侧唯一可读的日期；官方 CHANGELOG 记录的稳定版发布日为 2024-09-03[2-1]。两者分别对应“公告日”与“稳定版包发布日”，本报告按“稳定版发布”取 2024-09-03[2-1]。
-- **Releases 列表页：** 本次读取的 Vue 官方 GitHub Releases 列表页展示的是 v3.5.45、v3.6.0-rc 系列等近期版本，并注明稳定版详情以 CHANGELOG 为准[2-3]。
+vuejs/core 的 CHANGELOG 中明确记载 `# 3.5.0 (2024-09-03)`，其前一条为 3.5.0-rc.1（2024-08-29），其后为 3.5.1（2024-09-04），时间线自洽 [2-5]。Vue 官方博客《Announcing Vue 3.5》由 Evan You 署名，宣布 Vue 3.5 “Tengen Toppa Gurren Lagann” 发布 [2-1]。
 
-## 缺项
-
-- React 官方 GitHub Releases 中 v19.0.0 标签页的发布日期未能取得原文核对：本次读取的列表页不含该历史条目[1-2]，React 19 日期仅由官方博客确认[1-1]。
+需注意：博客 RSS 源中该条目的 pubDate 为 2024-09-01，与 CHANGELOG 的 2024-09-03 存在差异，故以 CHANGELOG 日期为准 [2-3][2-5]。
 
 ## 已读原文
 
 - [1-1](https://react.dev/blog/2024/12/05/react-19)
-- [1-2](https://github.com/react/react/releases)
-- [2-1](https://github.com/vuejs/core/blob/main/CHANGELOG.md)
-- [2-2](https://blog.vuejs.org/posts/vue-3-5)
-- [2-3](https://github.com/vuejs/core/releases)
-- [2-4](https://blog.vuejs.org/feed.rss)
+- [1-2](https://endoflife.date/react)
+- [1-3](https://www.gitclear.com/open_repos/facebook/react/release/v19.0.0)
+- [1-4](https://en.wikipedia.org/wiki/React_(software))
+- [1-5](https://react.dev/versions)
+- [1-6](https://www.npmjs.com/package/react?activeTab=versions)
+- [2-1](https://blog.vuejs.org/posts/vue-3-5)
+- [2-2](https://github.com/vuejs/core/releases/tag/v3.5.0)
+- [2-3](https://blog.vuejs.org/feed.rss)
+- [2-4](https://vuejs.org/about/releases)
+- [2-5](https://github.com/vuejs/core/blob/main/CHANGELOG.md)

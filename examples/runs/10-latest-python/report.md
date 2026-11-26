@@ -1,26 +1,5 @@
-# 截至 2026-11-26 最新 Python 稳定版本
+# 未生成报告
 
-**结论：截至今天，最新发布的 Python 稳定版本是 Python 3.15.2，发布日期为 2026 年 10 月 25 日。** 依据是 python.org 下载页的“Download Python 3.15.2”入口 [1-1]、官方发布页标注的“Release date: Oct. 25, 2026” [1-3]，以及官方文档版本索引中“Python 3.15.2, released on 25 October 2026”的记载 [1-4]，三处信息一致。
+运行状态：error
 
-## 版本号与发布日期
-
-Python 3.15.2 是 3.15 分支的第二个维护版本，属于紧急安全版本，包含约 130 项修复，来自 70 位贡献者 [1-3]。官方公告由 Hugo van Kemenade 发布在 Python Insider，标题为“Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.18 are out” [1-2]。
-
-## 稳定版与预发布版的区分
-
-python.org 下载页将 3.16 系列标注为供测试用的“Pre-releases”，因此 3.16 的 alpha/beta/rc 不计入稳定版；当前最新稳定版为 3.15.2 [1-1]。
-
-## 同日发布的其他版本
-
-2026-10-25 同日还发布了 3.14.10、3.13.18、3.12.16 和 3.11.18 [1-2]。其中 3.15.2 与 3.14.10 提供二进制安装包，3.13.18、3.12.16、3.11.18 为仅源码的安全版本 [1-2]。这些均为旧分支补丁版，版本号低于 3.15.2，不影响“最新稳定版”的判定。
-
-## 交叉核对
-
-官方文档版本索引显示 3.15 分支依次为 3.15.0（2026-10-09）、3.15.1（2026-10-21）、3.15.2（2026-10-25），3.15.2 为该分支最高版本，不存在更新的 3.15.x 补丁版 [1-4]。
-
-## 已读原文
-
-- [1-1](https://www.python.org/downloads)
-- [1-2](https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118)
-- [1-3](https://www.python.org/downloads/release/python-3152)
-- [1-4](https://www.python.org/doc/versions)
+APIStatusError: Error code: 402 - {'error': {'message': 'Insufficient Balance (request_id: a3b5407c-f4fc-4690-8f7b-e2edbb5e7d4a)', 'type': 'insufficient_balance_error', 'param': None, 'code': 'invalid_request_error'}}

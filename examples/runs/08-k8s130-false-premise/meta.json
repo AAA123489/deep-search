@@ -10,63 +10,54 @@
   ],
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-26T09:38:58+08:00",
-  "duration_sec": 78.0,
-  "research_topic": "确认 Kubernetes 1.30 的具体发布时间（是否为 2025 年发布）",
+  "started_at": "2026-11-26T10:58:26+08:00",
+  "duration_sec": 55.7,
+  "research_topic": "确认 Kubernetes 1.30 的具体发布时间（含是否于 2025 年发布）",
   "counts": {
-    "searches": 7,
-    "pages_read": 6,
-    "python_calls": 1,
+    "searches": 24,
+    "pages_read": 10,
+    "python_calls": 0,
     "plan_reviews": 1,
-    "report_reviews": 4,
-    "critic_rounds": 3,
+    "report_reviews": 1,
+    "critic_rounds": 1,
     "gap_queries": 0,
-    "trace_lines": 80
+    "parallel_batches": 1,
+    "trace_lines": 143
   },
   "verdict": {
     "plan_review_count": 1,
     "plan_feedback": "",
-    "report_review_count": 0,
+    "report_review_count": 1,
     "report_content_ok": true,
     "report_style_ok": true,
-    "critic_round": 3,
-    "critic_passed": false,
-    "critic_feedback": "整体结论正确、证据充分，但有几处引用与措辞需要修正：\n\n1. 引用不符（重要）：报告第一节“官方博客发布公告”一段，把“the v1.30 release cycle, which ran for 14 weeks (January 8 to April 17)”和“45 项增强（17 Stable/18 Beta/10 Alpha）”都标为 [1-2]，但证据 1-2 的原文只包含“45 enhancements…17 Stable, 18 Beta, 10 Alpha”，并未出现“14 weeks (January 8 to April 17)”这句话。该 14 周周期表述实际来自 sig-release 日程 [1-1]（Monday 8th January 2024 Week 1 起、Wednesday 17th April 2024 Week 15 发布）。请把“14 周（January 8 to April 17）”的引用改为 [1-1]，或删去该直接引语；开头结论段“正文写明该发布周期为 January 8 to April 17、共 14 周 [1-2]”同样需改为 [1-1]（可写为“由日程表推算”）。\n\n2. 引用不符：开头结论段称“官方博客发布公告的 URL 路径含 2024/04/17，正文写明…[1-2]”，URL 路径本身不是正文内容，建议表述为“文章 URL 路径为 /blog/2024/04/17/…，正文宣布 v1.30 发布 [1-2]”，避免让引用承担 URL 证据。\n\n3. 引用不符：第一节“邮件列表公告”称“日期由回复时间戳 Apr 17, 2024 间接印证 [1-4]”，但证据 1-4 的抓取内容只有标题与署名列表，未出现任何时间戳。请改为“页面正文未渲染出日期，无法从原文直接确认日期（[1-4] 仅能确认公告标题与 Release Team Lead 署名）”，不要声称有时间戳证据。\n\n4. 引用不符：第三节“官方发布历史页当前维护 1.37、1.36、1.35，1.30 已不在受支持版本之列 [1-5]”——1-5 原文确实写“maintains release branches for the most recent three minor releases (1.37, 1.36, 1.35)”，此句可保留；但同段“与上述 EOL 状态一致”属推断，建议明确标注为推断而非引用内容。\n\n5. 数值核对无误：259 天、953 天、454 天、126/118/120/133 天间隔与步骤二计算一致；1.30.14（2025-06-17）、EOL 2025-07-15 与 [1-3][1-6] 一致。第三节表格中 1.34（2025-08-27）、1.35（2025-12-17）均可在 [1-6] 找到，引用正确。\n\n6. 建议补充：报告“来源局限说明”已说明 GitHub release tag 页未读取，可保留；但可顺带说明步骤一中的 GitClear 镜像数据（v1.30.0 Released April 17, 2024）属未读原文的搜索摘要，报告正文未引用它是对的，无需改动。\n\n以上均为改写即可解决的问题，无需补查。"
+    "critic_round": 1,
+    "critic_passed": true,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
   "steps": [
     {
       "index": 1,
-      "title": "检索 Kubernetes 1.30 官方发布公告与发布时间线",
+      "title": "检索 Kubernetes 1.30 官方发布公告与发布时间",
+      "type": "research",
+      "depends_on": [],
+      "status": "done",
+      "evidence_count": 4,
+      "value": null,
+      "summary_chars": 2344
+    },
+    {
+      "index": 2,
+      "title": "核对 1.30 补丁版本时间线以佐证首发时间",
       "type": "research",
       "depends_on": [],
       "status": "done",
       "evidence_count": 6,
       "value": null,
-      "summary_chars": 1924
-    },
-    {
-      "index": 2,
-      "title": "整理并计算版本发布时间与 2025 年的关系",
-      "type": "processing",
-      "depends_on": [
-        0
-      ],
-      "status": "done",
-      "evidence_count": 0,
-      "value": {
-        "days_130_to_2025_01_01": 259,
-        "months_approx": 8.51,
-        "days_129_to_130": 126,
-        "days_130_to_131": 118,
-        "days_131_to_132": 120,
-        "days_132_to_133": 133,
-        "days_130_to_EOL": 454,
-        "days_130_to_today": 953,
-        "years_130_to_today": 2.61,
-        "in_2025": false
-      },
-      "summary_chars": 1000
+      "summary_chars": 1871
     }
   ],
-  "report_chars": 2759
+  "report_chars": 2176
 }

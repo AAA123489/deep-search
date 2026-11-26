@@ -8,42 +8,35 @@
     "日期与今天一致",
     "来源可回溯"
   ],
-  "status": "ok",
-  "error": null,
-  "started_at": "2026-11-26T09:41:20+08:00",
-  "duration_sec": 83.7,
-  "research_topic": "截至今天最新发布的 Python 稳定版本是哪个？请给出该版本的发布日期和来源。",
+  "status": "error",
+  "error": "APIStatusError: Error code: 402 - {'error': {'message': 'Insufficient Balance (request_id: a3b5407c-f4fc-4690-8f7b-e2edbb5e7d4a)', 'type': 'insufficient_balance_error', 'param': None, 'code': 'invalid_request_error'}}",
+  "started_at": "2026-11-26T10:59:00+08:00",
+  "duration_sec": 0.6,
+  "research_topic": "",
   "counts": {
-    "searches": 10,
-    "pages_read": 10,
-    "python_calls": 17,
-    "plan_reviews": 3,
-    "report_reviews": 2,
-    "critic_rounds": 1,
+    "searches": 0,
+    "pages_read": 0,
+    "python_calls": 0,
+    "plan_reviews": 0,
+    "report_reviews": 0,
+    "critic_rounds": 0,
     "gap_queries": 0,
-    "trace_lines": 175
+    "parallel_batches": 0,
+    "trace_lines": 0
   },
   "verdict": {
-    "plan_review_count": 2,
+    "plan_review_count": 0,
     "plan_feedback": "",
-    "report_review_count": 2,
-    "report_content_ok": true,
-    "report_style_ok": true,
-    "critic_round": 1,
-    "critic_passed": true,
-    "critic_feedback": ""
+    "report_review_count": 0,
+    "report_content_ok": null,
+    "report_style_ok": null,
+    "critic_round": 0,
+    "critic_passed": null,
+    "critic_feedback": "",
+    "critic_unresolved": [],
+    "critic_downgraded": [],
+    "replan_count": 0
   },
-  "steps": [
-    {
-      "index": 1,
-      "title": "检索并交叉核对最新 Python 稳定版本号、发布日期与来源",
-      "type": "research",
-      "depends_on": [],
-      "status": "done",
-      "evidence_count": 4,
-      "value": null,
-      "summary_chars": 1787
-    }
-  ],
-  "report_chars": 1133
+  "steps": [],
+  "report_chars": 0
 }

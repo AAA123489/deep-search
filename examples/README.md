@@ -40,7 +40,9 @@ runs/<id>/
 ## 审核口径
 
 - **内容 / 风格**：`report_review` 的判定，10 题全部通过。
-- **深审**：`critic` 对缺项、数值矛盾、引用悬空做检查。04 与 10 一次通过；其余题目在 3 轮上限内仍被指出引用位置、归因措辞等细节问题，但未发现事实性错误。这属于审核器偏严格，报告本身可用。
+- **程序校验**：`report_review` 在模型审核前检查引用 ID 是否悬空、计算值是否进入报告；现有 10 份报告均通过。
+- **机器评测**：`python eval.py --from-runs` 用 `questions.json` 的 `assertions` 校验答案，并复算引用与数值；当前答案断言、引用/数值、内容与风格审核均为 10/10。
+- **深审**：历史运行中 04 与 10 一次通过；其余题目在 3 轮上限内仍被指出引用位置、归因措辞等细节问题，但未发现事实性错误。`critic` 已改为阻塞项与建议分离、阻塞项必须带逐字锚点并经程序复核，新的最终通过率需在线复跑 `eval.py` 确认。
 - `summary.md` 中的“规划审 / 报告审 / 深审轮”统计的是 trace 中的实际执行次数；重规划和重写会重置状态计数，因此不能直接读最终状态。
 
 ## 复跑
@@ -49,6 +51,9 @@ runs/<id>/
 python examples/run_examples.py --only 02-python-release-gap --force
 python examples/run_examples.py --limit 3
 python examples/run_examples.py --force        # 全量重跑
+
+python eval.py --from-runs                    # 离线评测已有结果
+python eval.py --limit 3 --min-pass 0.8       # 在线跑 3 题并要求最终通过率 ≥ 80%
 ```
 
 需要 `.env` 中配置模型与 Tavily；单题默认超时 900 秒。

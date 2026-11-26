@@ -5,3 +5,5 @@ langgraph==1.2.24
 pydantic==2.14.3
 python-dotenv==1.2.4
 tavily-python==0.8.5
+fastapi==0.137.1
+uvicorn==0.49.0

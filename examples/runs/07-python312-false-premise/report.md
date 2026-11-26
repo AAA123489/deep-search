@@ -1,47 +1,51 @@
-# Python 3.12 正式发布日期核实
+# Python 3.12 正式发布日期核实：“2024 年正式发布”说法不成立
 
-## 结论
+**结论：Python 3.12 的正式版（3.12.0 final）发布于 2023 年 10 月 2 日，因此“Python 3.12 于 2024 年正式发布”这一说法不正确。** 依据是四个独立官方来源一致给出同一日期：python.org 的 Python 3.12.0 发布页标注“Release date: Oct. 2, 2023”并称其为 3.12.0 的稳定版 [2-4]；PEP 693 将“3.12.0 final: Monday, 2023-10-02”列在“Actual”（实际）而非“Expected”（计划）之下 [2-1]；What's New 文档写明“Python 3.12 was released on October 2, 2023” [1-5]；文档版本列表记为“Python 3.12.0, released on 2 October 2023” [2-2]。Python Insider 官方博客亦以“Python 3.12.0 (final) now available … Finally, it's final!”宣告该版本 [2-5]。
 
-**“Python 3.12 于 2024 年正式发布”这一说法不准确。** Python 3.12.0 正式版（stable release）的确切发布日期是 **2023 年 10 月 2 日（星期一）**，即 `2023-10-02`，属于 2023 年而非 2024 年 [1-1][1-2][1-3]。题目要求的“确切发布日期”已给出。
+## 一、正式发布日期：2023-10-02
 
-依据：python.org 发布页标注 “Release date: Oct. 2, 2023”，并说明 “This is the stable release of Python 3.12.0” [1-1]；PEP 693 发布日程列出 “3.12.0 final: Monday, 2023-10-02” [1-2]；What's New in Python 3.12 写明 “Python 3.12 was released on October 2, 2023” [1-3]。三处官方来源一致，无冲突。
+| 来源 | 原文表述 | 日期 |
+|---|---|---|
+| python.org 发布页 Python 3.12.0 [2-4] | “Release date: Oct. 2, 2023”；“This is the stable release of Python 3.12.0” | 2023-10-02 |
+| PEP 693 [2-1] | “3.12.0 final: Monday, 2023-10-02”，列于“Actual”之下 | 2023-10-02 |
+| What's New In Python 3.12 [1-5] | “Python 3.12 was released on October 2, 2023.” | 2023-10-02 |
+| python.org 文档版本列表 [2-2] | “Python 3.12.0, released on 2 October 2023” | 2023-10-02 |
+| Python Insider 官方博客 [2-5] | “Python 3.12.0 (final) now available” | 2023-10 |
 
-## 年份比对
+PEP 693 中该日期位于“Actual”列表，说明计划日期与实际发布日期一致，不存在推迟到 2024 年的情况；预发布阶段也全部在 2023 年内结束，最后一个候选版 rc3 为 2023-09-19 [2-1]。
 
-以官方发布日期字符串 `2023-10-02` 为准，解析出的年份为 **2023**，与说法中的 2024 相差 **1 年**，年份不相等，故“2024 年发布”的说法不成立。该年份比对为简单算术核对。
+## 二、2024 年实际发生的 3.12 相关事件（误解的可能来源）
 
-## 预发布与正式版时间线
+**1）2024 年发布的是 3.12 系列的维护版本，而非特性版本首发。** 2024 年内共发布 3.12.2 至 3.12.8 七个维护版本：3.12.2（2024-02-06）、3.12.3（2024-04-09）、3.12.4（2024-06-06）、3.12.5（2024-08-06）、3.12.6（2024-09-06）、3.12.7（2024-10-01）、3.12.8（2024-12-03）[2-1][2-2]。其中 3.12.2 发布页原文明确其性质：“Release date: Feb. 6, 2024”；“This is the second maintenance release of Python 3.12 … containing more than 350 bugfixes, build improvements and documentation changes since 3.12.1” [2-3]。
 
-PEP 693 记录的 3.12.0 关键节点 [1-2]：
+**2）2024 年起 3.12 成为部分主流发行版的默认解释器**，易被误读为“2024 年发布”：Ubuntu 24.04 LTS（Noble Numbat）可用 Python 3 版本仅 3.12，`python3-defaults` 版本为 3.12；Ubuntu 24.10（Oracular Oriole）可用 3.12、3.13，默认仍为 3.12 [2-6]。
 
-- 3.12 开发启动：2022-05-08
-- alpha 1：2022-10-24；alpha 7：2023-04-04
-- beta 1：2023-05-22（此后不再加入新特性）；beta 4：2023-07-11
-- candidate 1：2023-08-06；candidate 2：2023-09-06；candidate 3：2023-09-19
-- **final：2023-10-02**
+**3）2024 年 10 月 7 日发布的是 Python 3.13.0，不是 3.12** [2-2][2-7]。年份与相邻版本号容易造成混淆。
 
-可见所有 beta/rc 预发布版本与正式版均落在 2023 年。
+## 三、3.12 的支持周期现状
 
-## 2024 年发布的 3.12 系列均为维护版本
+依据 PEP 693 的“3.12 Lifespan”与 Python Developer's Guide 的版本状态表 [2-1][2-7]：
 
-2024 年内确实有多个 3.12.x 维护版本发布，但都不是 3.12 的首次正式发布 [1-2]：
+- **bugfix（维护）阶段**：约每 2 个月一次，持续约 18 个月。最后一个带二进制安装包的常规 bugfix 版本为 3.12.10（2025-04-08），PEP 693 标注为“Final regular bugfix release with binary installers” [2-1]。
+- **security（仅安全修复、仅源码）阶段**：此后不定期发布源码安全版本，PEP 693 列出 3.12.11（2025-06-03）至 3.12.16（2026-10-25）等 [2-1][2-2]。
+- DevGuide 状态表显示 3.12 当前状态为 **security**，首次发布 2023-10-02，终止支持（End of life）为 2028-10 [2-7]。
 
-- 3.12.2：2024-02-06
-- 3.12.3：2024-04-09
-- 3.12.4：2024-06-06
-- 3.12.5：2024-08-06
-- 3.12.6：2024-09-06
-- 3.12.7：2024-10-01
-- 3.12.8：2024-12-03
+## 四、判定与表述建议
 
-（3.12.1 为 2023-12-07，也在 2023 年 [1-2]。）这些维护版本的存在可能是“3.12 在 2024 年发布”这一误记的来源之一；此为推断性说明，非官方原文表述。
-
-## 版本状态
-
-3.12.0 已被 3.12.16 取代 [1-1]。3.12 的常规 bugfix 更新约每 2 个月一次、持续约 18 个月，最后一个带二进制安装包的常规 bugfix 版本是 3.12.10（2025-04-08）[1-2]；此后仅提供源码安全更新，预期持续至约 2028 年 10 月 [1-2]。PEP 693 记录的 3.12.16 日期为 2026-10-25 [1-2]。
+- 判定：**错误**。“2024 年正式发布”混淆了“特性版本首发（2023-10-02）”与“2024 年内的维护版本发布、发行版默认版本切换”。
+- 建议表述：“Python 3.12.0 正式版于 2023 年 10 月 2 日发布；2024 年期间发布了 3.12.2–3.12.8 等维护版本，Ubuntu 24.04 LTS 亦以 3.12 为默认 Python 3；3.12 的常规 bugfix 支持以 3.12.10（2025-04-08）为最后一个带二进制安装包的版本收尾，此后仅提供源码安全修复至 2028 年 10 月。”
 
 ## 已读原文
 
-- [1-1](https://www.python.org/downloads/release/python-3120)
-- [1-2](https://peps.python.org/pep-0693)
-- [1-3](https://docs.python.org/3/whatsnew/3.12.html)
+- [1-1](https://peps.python.org/pep-0693)
+- [1-2](https://www.python.org/downloads/release/python-3120)
+- [1-3](https://www.python.org/downloads)
+- [1-4](https://www.python.org/doc/versions)
+- [1-5](https://docs.python.org/3/whatsnew/3.12.html)
+- [2-1](https://peps.python.org/pep-0693)
+- [2-2](https://www.python.org/doc/versions)
+- [2-3](https://www.python.org/downloads/release/python-3122)
+- [2-4](https://www.python.org/downloads/release/python-3120)
+- [2-5](https://blog.python.org/2023/10/python-3120-final-now-available)
+- [2-6](https://ubuntu.com/developers/docs/reference/availability/python)
+- [2-7](https://devguide.python.org/versions)

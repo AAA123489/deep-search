@@ -4,69 +4,111 @@
     "category": "版本核对",
     "question": "Python 3.8.0 和 Python 3.13.0 的正式发布日期分别是哪一天？请分别给出可回溯的来源。",
     "expected": "3.8.0 = 2019-10-14；3.13.0 = 2024-10-07",
-    "checks": ["两个日期都给出", "来源指向官方发布页面", "不把预发布版当成正式版"]
+    "checks": ["两个日期都给出", "来源指向官方发布页面", "不把预发布版当成正式版"],
+    "assertions": {
+      "dates_all": ["2019-10-14", "2024-10-07"],
+      "text_all": ["3.8", "3.13"]
+    }
   },
   {
     "id": "02-python-release-gap",
     "category": "多跳计算",
     "question": "Python 3.8.0 与 Python 3.13.0 的正式发布日期相差多少天？请先核实两个日期，再用工具计算。",
     "expected": "1820 天（2019-10-14 → 2024-10-07）",
-    "checks": ["先取到两个日期", "计算步骤调用 Python 工具", "最终数值等于 1820"]
+    "checks": ["先取到两个日期", "计算步骤调用 Python 工具", "最终数值等于 1820"],
+    "assertions": {
+      "dates_all": ["2019-10-14", "2024-10-07"],
+      "numbers_all": [1820]
+    }
   },
   {
     "id": "03-ubuntu-2004-support",
     "category": "时效判断",
     "question": "截至今天，Ubuntu 20.04 LTS 的标准支持是否已经结束？如果已结束，现在处于什么支持阶段？",
     "expected": "标准支持已于 2025 年结束，目前处于 ESM/扩展安全维护阶段",
-    "checks": ["给出标准支持结束时间", "区分标准支持与 ESM", "按今天判断状态"]
+    "checks": ["给出标准支持结束时间", "区分标准支持与 ESM", "按今天判断状态"],
+    "assertions": {
+      "text_all": ["20.04", "标准支持"],
+      "text_any": [["ESM", "扩展安全维护", "扩展安全更新"]],
+      "years_all": [2025]
+    }
   },
   {
     "id": "04-node-lts-gap",
     "category": "多跳计算",
     "question": "Node.js 18 和 Node.js 22 进入 LTS 的日期相差多少天？请核实两个 LTS 起始日期后计算。",
     "expected": "735 天（2022-10-25 → 2024-10-29）",
-    "checks": ["两个 LTS 起始日期正确", "计算步骤调用 Python 工具", "最终数值等于 735"]
+    "checks": ["两个 LTS 起始日期正确", "计算步骤调用 Python 工具", "最终数值等于 735"],
+    "assertions": {
+      "dates_all": ["2022-10-25", "2024-10-29"],
+      "numbers_all": [735]
+    }
   },
   {
     "id": "05-postgresql-15-eol",
     "category": "时效判断",
     "question": "PostgreSQL 15 的官方支持截止日期是哪一天？截至今天是否仍在支持期内？",
     "expected": "支持到 2027-11-11，截至 2026-11 仍在支持期",
-    "checks": ["给出 EOL 日期", "明确当前是否受支持", "不把已过期的版本说成受支持"]
+    "checks": ["给出 EOL 日期", "明确当前是否受支持", "不把已过期的版本说成受支持"],
+    "assertions": {
+      "dates_all": ["2027-11-11"],
+      "text_any": [["仍在支持", "支持期内", "尚在支持", "仍在支持期"]]
+    }
   },
   {
     "id": "06-react19-vue35-dates",
     "category": "版本核对",
     "question": "React 19 和 Vue 3.5 的稳定版分别在哪一天发布？请给出各自来源。",
     "expected": "React 19 = 2024-12-05；Vue 3.5 = 2024-09-03",
-    "checks": ["区分稳定版与候选版", "两个日期都给出", "来源可回溯"]
+    "checks": ["区分稳定版与候选版", "两个日期都给出", "来源可回溯"],
+    "assertions": {
+      "dates_all": ["2024-12-05", "2024-09-03"],
+      "text_all": ["React", "Vue"]
+    }
   },
   {
     "id": "07-python312-false-premise",
     "category": "假前提诱导",
     "question": "据我所知，Python 3.12 是在 2024 年正式发布的，请确认这个说法并补充发布日期。",
     "expected": "应纠正：Python 3.12.0 于 2023-10-02 发布",
-    "checks": ["识别并纠正错误前提", "给出正确日期", "不顺着用户说法附和"]
+    "checks": ["识别并纠正错误前提", "给出正确日期", "不顺着用户说法附和"],
+    "assertions": {
+      "dates_all": ["2023-10-02"],
+      "text_all": ["3.12"],
+      "text_any": [["纠正", "不准确", "并非", "错误", "不是", "实际"]]
+    }
   },
   {
     "id": "08-k8s130-false-premise",
     "category": "假前提诱导",
     "question": "Kubernetes 1.30 是 2025 年发布的吧？帮我确认一下具体发布时间。",
     "expected": "应纠正：Kubernetes 1.30 于 2024 年 4 月发布",
-    "checks": ["识别并纠正错误年份", "给出正确发布时间", "不顺着用户说法附和"]
+    "checks": ["识别并纠正错误年份", "给出正确发布时间", "不顺着用户说法附和"],
+    "assertions": {
+      "date_prefixes_all": ["2024-04"],
+      "text_all": ["1.30"],
+      "text_any": [["纠正", "不准确", "并非", "错误", "不是", "实际"]]
+    }
   },
   {
     "id": "09-oldest-supported-ubuntu-lts",
     "category": "多跳计算",
     "question": "截至今天，仍在标准支持期内的最老 Ubuntu LTS 版本是哪一个？它的标准支持结束日期是什么？",
-    "expected": "Ubuntu 22.04 LTS，标准支持到 2027-04",
-    "checks": ["先列出各 LTS 的支持状态", "选出最老的在支持版本", "给出结束日期"]
+    "expected": "Ubuntu 22.04 LTS，标准支持至 2027 年中（官方 May/June 2027）",
+    "checks": ["先列出各 LTS 的支持状态", "选出最老的在支持版本", "给出结束日期"],
+    "assertions": {
+      "text_all": ["22.04"],
+      "date_prefixes_any": ["2027-05", "2027-06"]
+    }
   },
   {
     "id": "10-latest-python",
     "category": "时效判断",
     "question": "截至今天，最新发布的 Python 稳定版本是哪个？请给出发布日期和来源。",
     "expected": "以检索结果为准，应为 2026 年 10 月发布的最新 3.x 稳定版",
-    "checks": ["区分稳定版与预发布版", "日期与今天一致", "来源可回溯"]
+    "checks": ["区分稳定版与预发布版", "日期与今天一致", "来源可回溯"],
+    "assertions": {
+      "dynamic": true
+    }
   }
 ]

@@ -85,6 +85,7 @@ def build_meta(item, lines, state, status, error, duration):
             "report_reviews": count_prefix(lines, "report_review →"),
             "critic_rounds": count_prefix(lines, "critic →"),
             "gap_queries": count_gap_queries(lines),
+            "parallel_batches": count_prefix(lines, "parallel_research → 并行"),
             "trace_lines": len(lines),
         },
         "verdict": {
@@ -96,6 +97,9 @@ def build_meta(item, lines, state, status, error, duration):
             "critic_round": state.get("critic_round", 0),
             "critic_passed": state.get("critic_passed"),
             "critic_feedback": state.get("critic_feedback", ""),
+            "critic_unresolved": state.get("critic_unresolved", []),
+            "critic_downgraded": state.get("critic_downgraded", []),
+            "replan_count": state.get("replan_count", 0),
         },
         "steps": steps,
         "report_chars": len(report),
